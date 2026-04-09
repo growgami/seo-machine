@@ -113,34 +113,34 @@ describe("no-banned-keywords", () => {
 });
 
 describe("keyword-preferences", () => {
-  it("detects on-chain and suggests onchain", () => {
-    const text = "This is on-chain data.";
+  it("detects utilise and suggests use", () => {
+    const text = "We utilise this tool daily.";
     const context = createContext(text);
     const issues = keywordPreferencesRule.check(text, context);
 
     expect(issues.length).toBe(1);
     expect(issues[0].ruleId).toBe("keyword-preferences");
-    expect(issues[0].message).toContain("onchain");
-    expect(issues[0].message).toContain("on-chain");
+    expect(issues[0].message).toContain("use");
+    expect(issues[0].message).toContain("utilise");
   });
 
-  it("detects off-chain and suggests offchain", () => {
-    const text = "Store it off-chain.";
+  it("detects utilize and suggests use", () => {
+    const text = "We utilize this tool.";
     const context = createContext(text);
     const issues = keywordPreferencesRule.check(text, context);
 
     expect(issues.length).toBe(1);
-    expect(issues[0].message).toContain("offchain");
-    expect(issues[0].message).toContain("off-chain");
+    expect(issues[0].message).toContain("use");
+    expect(issues[0].message).toContain("utilize");
   });
 
-  it("matches case-insensitively (On-Chain matches)", () => {
-    const text = "On-Chain transactions are fast.";
+  it("matches case-insensitively", () => {
+    const text = "We Utilise the feature.";
     const context = createContext(text);
     const issues = keywordPreferencesRule.check(text, context);
 
     expect(issues.length).toBe(1);
-    expect(issues[0].message).toContain("On-Chain");
+    expect(issues[0].message).toContain("Utilise");
   });
 
   it("preserves case in suggestion (UTILISE suggests USE)", () => {
@@ -163,20 +163,12 @@ describe("keyword-preferences", () => {
     expect(issues[0].message).toContain("Utilise");
   });
 
-  it("detects multiple preferences in text", () => {
-    const text = "On-chain and off-chain data utilise protocols.";
-    const context = createContext(text);
-    const issues = keywordPreferencesRule.check(text, context);
-
-    expect(issues.length).toBe(3);
-  });
-
   it("has canFormat: true on rule", () => {
     expect(keywordPreferencesRule.canFormat).toBe(true);
   });
 
   it("has canFormat: true on all issues", () => {
-    const text = "This is on-chain data.";
+    const text = "We utilise this tool.";
     const context = createContext(text);
     const issues = keywordPreferencesRule.check(text, context);
 
@@ -188,22 +180,6 @@ describe("keyword-preferences", () => {
 
   it("has format function that applies preferences", () => {
     expect(keywordPreferencesRule.format).toBeDefined();
-  });
-
-  it("format function replaces on-chain with onchain", () => {
-    const text = "This is on-chain data.";
-    const issue = {
-      ruleId: "keyword-preferences",
-      ruleName: "Keyword Preferences",
-      message: 'Use "onchain" instead of "on-chain"',
-      severity: "warning" as const,
-      startOffset: 8,
-      endOffset: 16,
-      canFormat: true,
-    };
-
-    const result = keywordPreferencesRule.format?.(text, issue);
-    expect(result).toBe("This is onchain data.");
   });
 
   it("format function preserves case for UTILISE -> USE", () => {
@@ -222,20 +198,20 @@ describe("keyword-preferences", () => {
     expect(result).toBe("We USE this.");
   });
 
-  it("format function replaces USDT with USD\u20AE", () => {
-    const text = "Pay with USDT tokens.";
+  it("format function preserves lowercase for utilise -> use", () => {
+    const text = "We utilise this.";
     const issue = {
       ruleId: "keyword-preferences",
       ruleName: "Keyword Preferences",
-      message: 'Use "USD\u20AE" instead of "USDT"',
+      message: 'Use "use" instead of "utilise"',
       severity: "warning" as const,
-      startOffset: 9,
-      endOffset: 13,
+      startOffset: 3,
+      endOffset: 10,
       canFormat: true,
     };
 
     const result = keywordPreferencesRule.format?.(text, issue);
-    expect(result).toBe("Pay with USD\u20AE tokens.");
+    expect(result).toBe("We use this.");
   });
 
   it("exports KEYWORD_PREFERENCES array", () => {

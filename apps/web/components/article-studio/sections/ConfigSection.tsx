@@ -120,7 +120,7 @@ export function ConfigSection() {
               id="topic"
               value={topic}
               onChange={(e) => setTopic(e.target.value)}
-              placeholder="e.g., stablecoin banking regulations"
+              placeholder="e.g., how to pick a project management tool"
               required
               className="rounded-lg"
             />

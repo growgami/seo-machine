@@ -355,7 +355,7 @@ export function approvePreviewKeywordTarget(
     data: {
       runId: `preview-${workflowId}`,
       content: {
-        audience: "Stablecoin users, builders, and payments operators",
+        audience: "Operators, practitioners, and readers interested in the topic",
         serpOverview: `Top results focus on definitions of ${target.keyword} but underserve hands-on implementation guidance and real-world examples.`,
         differentiation: `Lead with brand-specific context, concrete examples, and a clearer explanation of why ${target.keyword} matters now.`,
       },
@@ -391,7 +391,7 @@ export function approvePreviewKeywordTarget(
     message: "Article structure created.",
     data: {
       data: {
-        structure: `# ${metadata.title}\n\n## Why ${target.keyword} matters\n## How it works\n## Benefits for stablecoin payments\n## Risks and trade-offs\n## Practical next steps`,
+        structure: `# ${metadata.title}\n\n## Why ${target.keyword} matters\n## How it works\n## Benefits\n## Risks and trade-offs\n## Practical next steps`,
       },
       usage: {
         inputTokens: 390,
@@ -502,7 +502,7 @@ export function approvePreviewKeywordTarget(
             fact: {
               id: "fact-1",
               statement: `${target.keyword} helps users understand how payments move through your platform.`,
-              searchQuery: `${target.keyword} brand stablecoin payments`,
+              searchQuery: `${target.keyword} examples`,
               context: "Intro section",
               location: "Paragraph 2",
             },
@@ -533,7 +533,7 @@ export function approvePreviewKeywordTarget(
               "This is a synthesis statement and should be framed as guidance rather than a hard fact.",
             sources: [
               {
-                title: "Learn Center research",
+                title: "Example Research",
                 url: "https://example.com",
                 snippet:
                   "Educational content works best when paired with real examples and caveats.",
@@ -728,7 +728,7 @@ function slugify(value: string) {
 }
 
 function generateKeywordResearch(topic: string): KeywordResearchResult {
-  const normalized = topic.trim() || "stablecoin payments";
+  const normalized = topic.trim() || "your topic";
   const base = normalized.toLowerCase();
   return {
     topic: normalized,
@@ -772,7 +772,7 @@ function generateKeywordResearch(topic: string): KeywordResearchResult {
       {
         keyword: `${base} use cases`,
         slug: slugify(`${base} use cases`),
-        suggestedTitle: `${normalized} use cases for stablecoin payments teams`,
+        suggestedTitle: `${normalized} use cases for teams`,
         searchVolume: "low",
         difficulty: "easy",
         intent: "informational",
@@ -802,9 +802,9 @@ function generateKeywordResearch(topic: string): KeywordResearchResult {
         opportunity: "high",
       },
       {
-        topic: "Stablecoin-specific examples",
+        topic: "Topic-specific examples",
         reason:
-          "Competitors rarely connect the topic to stablecoin payment workflows.",
+          "Competitors rarely connect the topic to practical workflows.",
         existingCoverage: "none",
         opportunity: "high",
       },
@@ -818,7 +818,7 @@ function buildArticleMarkdown(
 ) {
   const description =
     metadata.description ??
-    `This guide explains ${target.keyword} in practical terms for teams building or operating stablecoin payment experiences.`;
+    `This guide explains ${target.keyword} in practical terms for teams building or operating products in this space.`;
 
   return `# ${metadata.title}
 
@@ -830,9 +830,9 @@ ${target.keyword} matters because it connects abstract industry language to conc
 
 ## How it works
 
-In practice, ${target.keyword} should be explained with plain-language steps, clear system boundaries, and examples tied to stablecoin payments. Start with the core mechanic, then show where users, operators, and infrastructure meet.
+In practice, ${target.keyword} should be explained with plain-language steps, clear system boundaries, and examples tied to the topic. Start with the core mechanic, then show where users, operators, and infrastructure meet.
 
-## Benefits for stablecoin teams
+## Benefits for your team
 
 The main benefit is sharper decision-making. A good article on ${target.keyword} reduces ambiguity, clarifies trade-offs, and gives the reader a better framework for evaluating payments flows, settlement paths, and user experience choices.
 
@@ -847,7 +847,7 @@ Use this article as an internal brief: align on the definition, map it to your c
 ## Key takeaways
 
 - ${target.keyword} should be explained in practical, operator-friendly language.
-- Stablecoin payment examples make the topic more useful and memorable.
+- Concrete examples make the topic more useful and memorable.
 - Editorial review should check both accuracy and implementation clarity.
 `;
 }

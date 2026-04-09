@@ -1,8 +1,8 @@
 export interface NanoclawEnv {
   PORT: number;
   NODE_ENV: "development" | "test" | "production";
-  LCM_BACKEND_URL: string;
-  LCM_AUTH_KEY: string;
+  BACKEND_URL: string;
+  BACKEND_AUTH_KEY: string;
   NANOCLAW_API_KEY: string;
   SENTRY_DSN: string;
   CORS_ORIGINS: string;
@@ -33,8 +33,8 @@ export function createNanoclawEnv(
   return {
     PORT: parsePort(source.PORT),
     NODE_ENV: parseNodeEnv(source.NODE_ENV),
-    LCM_BACKEND_URL: source.LCM_BACKEND_URL ?? "http://localhost:3050",
-    LCM_AUTH_KEY: source.LCM_AUTH_KEY ?? "",
+    BACKEND_URL: source.BACKEND_URL ?? "http://localhost:3050",
+    BACKEND_AUTH_KEY: source.BACKEND_AUTH_KEY ?? "",
     NANOCLAW_API_KEY: source.NANOCLAW_API_KEY ?? "",
     SENTRY_DSN: source.SENTRY_DSN ?? "",
     CORS_ORIGINS: source.CORS_ORIGINS ?? "",
@@ -46,16 +46,16 @@ export function validateNanoclawEnv(env: NanoclawEnv): EnvValidationResult {
   const errors: string[] = [];
   const warnings: string[] = [];
 
-  if (!env.LCM_BACKEND_URL) {
-    errors.push("LCM_BACKEND_URL must be configured");
+  if (!env.BACKEND_URL) {
+    errors.push("BACKEND_URL must be configured");
   }
 
   if (env.NODE_ENV === "production") {
     if (!env.NANOCLAW_API_KEY) {
       errors.push("NANOCLAW_API_KEY is required in production");
     }
-    if (!env.LCM_AUTH_KEY) {
-      errors.push("LCM_AUTH_KEY is required in production");
+    if (!env.BACKEND_AUTH_KEY) {
+      errors.push("BACKEND_AUTH_KEY is required in production");
     }
     if (!env.CORS_ORIGINS) {
       warnings.push(

@@ -423,7 +423,7 @@ async function run(workflowId: string, options?: PublisherRunOptions) {
         publishedDate: metadata.publishAt
           ? metadata.publishAt.split("T")[0]
           : new Date().toISOString().split("T")[0],
-        contentSource: "Palan AI",
+        contentSource: "AI",
       });
 
       const plan = buildPublishExecutionPlan(options?.publishMode ?? "draft");

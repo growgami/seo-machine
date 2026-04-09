@@ -11,8 +11,8 @@ function buildEnv(overrides: Record<string, string | number> = {}) {
   return {
     PORT: 3060,
     NODE_ENV: "test" as const,
-    LCM_BACKEND_URL: "http://backend.test",
-    LCM_AUTH_KEY: "backend-key",
+    BACKEND_URL: "http://backend.test",
+    BACKEND_AUTH_KEY: "backend-key",
     NANOCLAW_API_KEY: "nanoclaw-key",
     SENTRY_DSN: "",
     CORS_ORIGINS: "",

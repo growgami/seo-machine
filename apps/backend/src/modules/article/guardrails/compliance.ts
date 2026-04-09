@@ -46,7 +46,7 @@ export function checkCompliance(content: string): GuardrailResult {
         message: `Financial claim detected: "${match[0]}"`,
         context: extractContext(content, match.index!, 50),
         suggestion:
-          "Remove or qualify this claim. Stablecoin products carry risk.",
+          "Remove or qualify this claim. Avoid making unqualified financial performance promises.",
       });
     }
   }

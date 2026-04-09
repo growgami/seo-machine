@@ -7,6 +7,6 @@ app.listen(Number(env.PORT));
 console.log(
   `🦀 Nanoclaw is running at ${app.server?.hostname}:${app.server?.port}`,
 );
-console.log(`   Backend: ${env.LCM_BACKEND_URL}`);
+console.log(`   Backend: ${env.BACKEND_URL}`);
 
 export { app };

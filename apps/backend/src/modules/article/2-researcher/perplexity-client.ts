@@ -82,7 +82,7 @@ async function createAndRunResearch(
   const messages: PerplexityMessage[] = [
     {
       role: "system",
-      content: `You are a deep research assistant for a fintech learn center.
+      content: `You are a deep research assistant for an editorial blog.
 Produce a comprehensive, well-structured research report in JSON format.
 The report should include sections with factual data, statistics, expert quotes,
 and actionable insights. Each section should have a title and detailed content.

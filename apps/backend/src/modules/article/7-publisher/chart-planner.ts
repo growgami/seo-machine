@@ -45,7 +45,7 @@ CRITICAL rules for data values:
 - Each chart must have at least 3 data points. Skip charts with fewer.
 
 Chart type guidance:
-- "bar": comparisons (stablecoins vs visa, different coins). Minimum 3 bars.
+- "bar": comparisons (product A vs product B, different categories). Minimum 3 bars.
 - "line": trends over time (market cap growth, volume growth). Minimum 4 points.
 - "pie": market share / composition splits. Minimum 3 slices.
 - "timeline": use "events" array instead of "data": [{"year":"2022","label":"Title","description":"What happened"}]. Minimum 3 events.

@@ -108,8 +108,8 @@ export function createLcmClient(params?: {
   authKey?: string;
   fetchImpl?: FetchLike;
 }) {
-  const baseUrl = (params?.baseUrl ?? env.LCM_BACKEND_URL).replace(/\/$/, "");
-  const authKey = params?.authKey ?? env.LCM_AUTH_KEY;
+  const baseUrl = (params?.baseUrl ?? env.BACKEND_URL).replace(/\/$/, "");
+  const authKey = params?.authKey ?? env.BACKEND_AUTH_KEY;
   const fetchImpl = params?.fetchImpl ?? fetch;
 
   function headers(): Record<string, string> {

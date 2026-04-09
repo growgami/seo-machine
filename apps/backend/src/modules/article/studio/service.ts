@@ -284,7 +284,7 @@ export class StudioService {
       topics: input.seo.topicId ? [entryLink(input.seo.topicId)] : [],
       estimatedTimeToRead: String(readTime),
       publishedDate: new Date().toISOString().split("T")[0],
-      contentSource: "Palan AI",
+      contentSource: "AI",
     };
 
     // heroImage is required by Contentful — only include if we have an asset

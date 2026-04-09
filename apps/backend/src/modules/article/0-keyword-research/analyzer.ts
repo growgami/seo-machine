@@ -41,11 +41,10 @@ const analysisSchema = z.object({
   contentGaps: z.array(contentGapSchema),
 });
 
-const SYSTEM_PROMPT = `You are an SEO strategist for a fintech/stablecoin neobank's learn center.
+const SYSTEM_PROMPT = `You are an SEO strategist for a long-form editorial blog.
 Your job is to analyze SERP results and identify keyword opportunities, content clusters, and gaps
-in coverage for educational fintech content. Focus on topics relevant to stablecoins, digital payments,
-personal finance, crypto, and neobanking. Prioritize informational content that builds user trust and
-drives organic acquisition.`;
+in coverage for the topic the user is researching. Prioritize informational content that builds
+reader trust, answers the search intent, and drives organic acquisition.`;
 
 export async function analyzeKeywords(
   topic: string,

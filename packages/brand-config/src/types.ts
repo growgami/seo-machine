@@ -12,7 +12,7 @@
  */
 
 export interface RequiredTerm {
-  /** The canonical term that should appear in copy. e.g. "onchain" */
+  /** The canonical term that should appear in copy. e.g. "ecosystem" */
   term: string;
   /** Short note explaining the rule. e.g. "one word, lowercase" */
   note?: string;

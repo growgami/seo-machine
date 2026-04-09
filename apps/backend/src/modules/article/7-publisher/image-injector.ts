@@ -183,9 +183,10 @@ export async function generateAsset(
   // The description field now contains either a rich 60-120 word prompt
   // from the concept extractor, or a basic description as fallback
   const isRichPrompt = (plan.description?.length ?? 0) > 100;
+  const houseStyle = process.env.BRAND_IMAGE_STYLE ?? HOUSE_VISUAL_STYLE;
   const prompt = isRichPrompt
-    ? `Create an isometric 2.5D illustration in the style of a clean fintech editorial cover. Solid light grey (#EBEBEB) background. Real-world fintech objects (banks, coins, phones, vaults) rendered in flat isometric style. Deep green (#295B4F) and teal (#569F8C) color palette with gold (#C4A862) accents. Thin black outlines on all shapes. FLAT shading only — absolutely no neon glow, no light emission, no halos, no bloom, no gradients, no translucency. Connections as thin flat teal rectangular traces (circuit board style). ${plan.description}. No human figures. No photorealism. No cyberpunk aesthetics.`
-    : `Create an isometric 2.5D illustration in the style of a clean fintech editorial cover. Topic: ${plan.description}. Solid light grey (#EBEBEB) background. Isometric fintech objects on an angled grid. Colors: deep green (#295B4F), teal (#569F8C), pale mint (#C8DDD0), white, gold (#C4A862). Thin black outlines on all shapes. FLAT shading only — no neon glow, no light emission, no halos, no bloom, no gradients, no translucency. Clean, muted, architectural feel. No human figures. No photorealism. No cyberpunk aesthetics.`;
+    ? `Create an editorial illustration for a long-form article. ${houseStyle} ${plan.description}`
+    : `Create an editorial illustration for a long-form article. Topic: ${plan.description}. ${houseStyle}`;
 
   const aspectRatio = plan.aspectRatio ?? "16:9";
 
@@ -456,7 +457,7 @@ export async function injectImages(
   );
 }
 
-const CHART_STYLE_PROMPT = `Render a clean, minimal data chart matching the editorial illustration style. Light grey (#EBEBEB) background. Use this exact color palette: deep green (#295B4F) for primary data, teal (#569F8C) for secondary, pale mint (#C8DDD0) for fills, sand (#C4B48E) for accents. Clean sans-serif font, thin lines, no 3D effects, no decorative elements, no gradients. The chart must contain the EXACT data values below — do not approximate. Do NOT include any source text, attribution, watermark, footnote, or "Source:" label anywhere on the chart.`;
+const CHART_STYLE_PROMPT = `Render a clean, minimal data chart in an editorial style. Neutral background, restrained palette, clean sans-serif font, thin lines, no 3D effects, no decorative elements, no gradients. The chart must contain the EXACT data values below — do not approximate. Do NOT include any source text, attribution, watermark, footnote, or "Source:" label anywhere on the chart.`;
 
 function buildChartPrompt(plan: ChartPlan): string {
   const events = (plan as unknown as Record<string, unknown>).events as

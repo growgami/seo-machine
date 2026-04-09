@@ -1,13 +1,13 @@
 import type { LintIssue, LintRule, LintRuleContext } from "../types";
 
 /**
- * Keyword preference mappings: incorrect -> preferred
+ * Default keyword preferences. Intentionally empty — brand-specific
+ * required terminology is configured in /admin/brand and enforced at
+ * prompt-render time via the brand config. This rule ships empty so the
+ * generic editor doesn't impose a house style on users who haven't opted
+ * into one.
  */
-const KEYWORD_PREFERENCES: Record<string, string> = {
-  "on-chain": "onchain",
-  "off-chain": "offchain",
-  USDT: "USD₮",
-};
+const KEYWORD_PREFERENCES: Record<string, string> = {};
 
 export const keywordPreferencesRule: LintRule = {
   id: "keyword-preferences",

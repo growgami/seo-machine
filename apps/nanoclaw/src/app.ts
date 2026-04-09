@@ -227,7 +227,7 @@ export function createNanoclawApp(options: CreateNanoclawAppOptions = {}) {
       service: "nanoclaw",
       contractVersion: 1,
       description:
-        "Intelligent API gateway for the Learn Center Machine article generation platform. " +
+        "Intelligent API gateway for the SEO Machine article generation platform. " +
         "Provides bot-friendly endpoints for article creation, pipeline management, content editing, and publishing.",
       capabilities: [
         {

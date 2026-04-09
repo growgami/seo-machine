@@ -24,7 +24,7 @@ export { DEFAULT_BRAND_CONFIG, DEFAULT_EDITORIAL_GUIDELINES } from "./defaults";
 
 /**
  * Format the required terminology list as a single human-readable line for
- * injection into prompts: 'onchain (one word, lowercase), USD₮ (stylized T)'.
+ * injection into prompts: 'term (note), another term (note)'.
  */
 export function formatRequiredTerminologyList(
   terms: { term: string; note?: string }[],

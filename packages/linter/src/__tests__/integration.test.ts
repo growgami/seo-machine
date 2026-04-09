@@ -110,7 +110,7 @@ describe("linter integration", () => {
     });
 
     it("keyword-preferences issues are flagged and fixed", () => {
-      const input = "We must utilize this on-chain data";
+      const input = "We must utilize this approach";
 
       const context = {
         fullText: input,
@@ -119,16 +119,16 @@ describe("linter integration", () => {
       };
       const issues = lintText(input, context, { registry });
 
-      // Both keyword-preferences issues should be flagged
+      // keyword-preferences should flag "utilize"
       const keywordIssues = issues.filter(
         (i) => i.ruleId === "keyword-preferences",
       );
-      expect(keywordIssues.length).toBe(2); // "utilize" and "on-chain"
+      expect(keywordIssues.length).toBe(1); // "utilize"
 
-      // Format should fix both keyword preferences
+      // Format should fix the keyword preference
       const result = format(input, { registry });
-      expect(result.text).toBe("We must use this onchain data");
-      expect(result.appliedFixes.length).toBe(2);
+      expect(result.text).toBe("We must use this approach");
+      expect(result.appliedFixes.length).toBe(1);
       expect(
         result.appliedFixes.every((f) => f.ruleId === "keyword-preferences"),
       ).toBe(true);

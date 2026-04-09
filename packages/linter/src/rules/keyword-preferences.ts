@@ -11,11 +11,13 @@ export interface KeywordPreference {
 }
 
 /**
- * Default keyword preferences
+ * Default keyword preferences. This list is intentionally short and
+ * brand-neutral — it only enforces plain-English style. Brand-specific
+ * terminology (required spellings, acronyms, product names) should be
+ * defined in the admin /admin/brand form under "Required Terminology" and
+ * injected into the prompt templates at render time via the brand config.
  */
 export const KEYWORD_PREFERENCES: KeywordPreference[] = [
-  { terms: ["on-chain"], preferred: "onchain" },
-  { terms: ["off-chain"], preferred: "offchain" },
   { terms: ["utilise", "utilize"], preferred: "use" },
 ];
 
