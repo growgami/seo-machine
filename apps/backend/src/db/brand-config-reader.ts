@@ -30,6 +30,18 @@ interface BrandConfigRow {
   updated_by: string;
 }
 
+/** Bun SQL may return JSONB columns as strings — parse if needed. */
+function parseJsonb<T>(value: T | string): T {
+  if (typeof value === "string") {
+    try {
+      return JSON.parse(value) as T;
+    } catch {
+      return value as T;
+    }
+  }
+  return value;
+}
+
 function rowToBrandConfig(row: BrandConfigRow): BrandConfig {
   return {
     id: row.id,
@@ -39,15 +51,15 @@ function rowToBrandConfig(row: BrandConfigRow): BrandConfig {
     brandVoice: row.brand_voice,
     targetAudience: row.target_audience,
     editorialGuidelines: row.editorial_guidelines,
-    mentalModel: row.mental_model,
-    bannedWords: row.banned_words,
-    requiredTerminology: row.required_terminology,
-    schemaOrgOrg: row.schema_org_org,
+    mentalModel: parseJsonb(row.mental_model),
+    bannedWords: parseJsonb(row.banned_words),
+    requiredTerminology: parseJsonb(row.required_terminology),
+    schemaOrgOrg: parseJsonb(row.schema_org_org),
     publisherPathTemplate: row.publisher_path_template,
     defaultAuthor: row.default_author,
-    defaultTopics: row.default_topics,
-    introFormula: row.intro_formula,
-    rubricWeights: row.rubric_weights,
+    defaultTopics: parseJsonb(row.default_topics),
+    introFormula: parseJsonb(row.intro_formula),
+    rubricWeights: parseJsonb(row.rubric_weights),
     updatedAt: new Date(row.updated_at),
     updatedBy: row.updated_by,
   };

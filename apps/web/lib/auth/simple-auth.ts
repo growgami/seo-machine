@@ -9,7 +9,16 @@ const SIMPLE_AUTH_PASSWORD =
 const SIMPLE_AUTH_TOKEN =
   process.env.SIMPLE_AUTH_TOKEN || "change-me-in-env-token";
 
-if (process.env.NODE_ENV === "production") {
+/**
+ * Validate that SIMPLE_AUTH_* env vars are non-default in production.
+ * Called lazily on first auth check — NOT at module load time — so that
+ * `next build` (which sets NODE_ENV=production) can import this module
+ * without crashing.
+ */
+let _prodValidated = false;
+function validateProdAuth() {
+  if (_prodValidated || process.env.NODE_ENV !== "production") return;
+  _prodValidated = true;
   const defaults: Record<string, string> = {
     SIMPLE_AUTH_EMAIL: "preview@example.com",
     SIMPLE_AUTH_PASSWORD: "change-me-in-env",
@@ -32,6 +41,7 @@ function safeEqual(a: string, b: string): boolean {
 }
 
 export function isValidSimpleAuth(email: string, password: string) {
+  validateProdAuth();
   return (
     email.trim().toLowerCase() === SIMPLE_AUTH_EMAIL &&
     safeEqual(password, SIMPLE_AUTH_PASSWORD)
@@ -39,6 +49,7 @@ export function isValidSimpleAuth(email: string, password: string) {
 }
 
 export function isValidSimpleAuthToken(token?: string | null) {
+  validateProdAuth();
   if (!token) return false;
   return safeEqual(token, SIMPLE_AUTH_TOKEN);
 }
