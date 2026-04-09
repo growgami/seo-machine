@@ -8,14 +8,14 @@ const envSchema = t.Object({
   PORT: t.Number({ default: 3050 }),
 
   // DB
-  REDIS_URL: t.String({ minLength: 1 }),
+  REDIS_URL: t.String({ default: "redis://localhost:6379" }),
   DATABASE_URL: t.String({ default: "" }),
 
   // AI Providers
   SYNTHETIC_OPENAI_API_KEY: t.String({ default: "" }),
-  OPENROUTER_API_KEY: t.String({ minLength: 1 }),
+  OPENROUTER_API_KEY: t.String({ default: "" }),
   CEREBRAS_API_KEY: t.String({ default: "" }),
-  EXA_API_KEY: t.String({ minLength: 1 }),
+  EXA_API_KEY: t.String({ default: "" }),
   PARALLEL_API_KEY: t.String({ default: "" }),
 
   // Perplexity (researcher)
@@ -26,12 +26,12 @@ const envSchema = t.Object({
   AXIOM_DATASET: t.String({ default: "" }),
 
   // Google Cloud (Vertex AI)
-  GOOGLE_AI_STUDIO_KEY: t.String({ minLength: 1 }),
+  GOOGLE_AI_STUDIO_KEY: t.String({ default: "" }),
 
   // Cloudinary
-  CLOUDINARY_CLOUD_NAME: t.String({ minLength: 1 }),
-  CLOUDINARY_API_KEY: t.String({ minLength: 1 }),
-  CLOUDINARY_API_SECRET: t.String({ minLength: 1 }),
+  CLOUDINARY_CLOUD_NAME: t.String({ default: "" }),
+  CLOUDINARY_API_KEY: t.String({ default: "" }),
+  CLOUDINARY_API_SECRET: t.String({ default: "" }),
 
   // Image generation
   GEMINI_IMAGE_API_KEY: t.String({ default: "" }),
@@ -74,7 +74,7 @@ const envSchema = t.Object({
 
   // ClickUp integration (optional — needed for keyword brief ingestion)
   CLICKUP_API_KEY: t.String({ default: "" }),
-  CLICKUP_LIST_ID: t.String({ default: "901515571023" }), // Pluid list
+  CLICKUP_LIST_ID: t.String({ default: "" }),
   CLICKUP_POLL_INTERVAL_MS: t.Number({ default: 300000 }), // 5 min
   CLICKUP_AUTO_APPROVE: t.String({ default: "true" }),
   CLICKUP_PUBLISH_TARGET: t.String({ default: "contentful" }),
@@ -147,6 +147,9 @@ export const env = createEnv(envSchema.properties, Bun.env) as {
 };
 
 function validateEnv() {
+  // Skip warnings during test runs to keep output clean
+  if (env.NODE_ENV === "test") return;
+
   const warnings: string[] = [];
 
   const checkNotPlaceholder = (key: string, value?: string) => {
@@ -160,6 +163,14 @@ function validateEnv() {
   checkNotPlaceholder("CLOUDINARY_CLOUD_NAME", env.CLOUDINARY_CLOUD_NAME);
   checkNotPlaceholder("CLOUDINARY_API_SECRET", env.CLOUDINARY_API_SECRET);
 
+  if (!env.OPENROUTER_API_KEY)
+    warnings.push("OPENROUTER_API_KEY not set — LLM calls will fail");
+  if (!env.EXA_API_KEY)
+    warnings.push("EXA_API_KEY not set — keyword research will fail");
+  if (!env.GOOGLE_AI_STUDIO_KEY)
+    warnings.push("GOOGLE_AI_STUDIO_KEY not set — Gemini calls will fail");
+  if (!env.CLOUDINARY_CLOUD_NAME)
+    warnings.push("CLOUDINARY_CLOUD_NAME not set — image uploads will fail");
   if (!env.CONTENTFUL_MANAGEMENT_TOKEN)
     warnings.push("CONTENTFUL_MANAGEMENT_TOKEN not set — publisher disabled");
   if (!env.SENTRY_DSN)

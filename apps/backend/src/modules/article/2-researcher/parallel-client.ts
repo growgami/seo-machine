@@ -1,9 +1,13 @@
 import Parallel from "parallel-web";
 import { env } from "../../../env";
 
-const client = new Parallel({
-  apiKey: env.PARALLEL_API_KEY,
-});
+let _client: Parallel | null = null;
+function getClient(): Parallel {
+  if (!_client) {
+    _client = new Parallel({ apiKey: env.PARALLEL_API_KEY });
+  }
+  return _client;
+}
 
 export type ParallelTaskStatus = "processing" | "completed" | "failed";
 
@@ -60,12 +64,13 @@ export async function createResearchTask(
   params: CreateTaskParams,
 ): Promise<{ runId: string }> {
   // Cast to any to pass beta options (SDK types don't include these yet)
-  const taskRun = await client.beta.taskRun.create({
+  const taskRun = await getClient().beta.taskRun.create({
     input: params.input,
     processor: "pro", // STEP2-02: ultra processor with auto schema
     enable_events: true, // Enable SSE progress events
     betas: ["events-sse-2025-07-24"],
-  } as Parameters<typeof client.beta.taskRun.create>[0]);
+    // biome-ignore lint/suspicious/noExplicitAny: SDK types lag behind beta features
+  } as any);
 
   return { runId: taskRun.run_id };
 }
@@ -85,7 +90,7 @@ export async function pollUntilComplete(
   for (let attempt = 0; attempt < maxAttempts; attempt++) {
     try {
       // SDK's result() method handles long-polling internally
-      const result = await client.taskRun.result(runId, {
+      const result = await getClient().taskRun.result(runId, {
         timeout: Math.floor(pollIntervalMs / 1000),
       });
 
@@ -141,7 +146,7 @@ export async function streamProgressEvents(
 ): Promise<void> {
   console.log(`[SSE] Starting stream for runId: ${runId}`);
   // Cast to any to pass beta headers (SDK types don't include beta options yet)
-  const stream = await client.beta.taskRun.events(runId, {
+  const stream = await getClient().beta.taskRun.events(runId, {
     betas: ["events-sse-2025-07-24"],
   } as Record<string, unknown>);
   console.log(`[SSE] Stream connected`);
