@@ -1,0 +1,54 @@
+{
+  "name": "@seo-machine/linter",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./core": {
+      "types": "./src/core/index.ts",
+      "default": "./src/core/index.ts"
+    },
+    "./rules": {
+      "types": "./src/rules/index.ts",
+      "default": "./src/rules/index.ts"
+    },
+    "./adapters": {
+      "types": "./src/adapters/index.ts",
+      "default": "./src/adapters/index.ts"
+    }
+  },
+  "typesVersions": {
+    "*": {
+      "core": [
+        "./src/core/index.ts"
+      ],
+      "rules": [
+        "./src/rules/index.ts"
+      ],
+      "adapters": [
+        "./src/adapters/index.ts"
+      ]
+    }
+  },
+  "scripts": {
+    "check-types": "tsc --noEmit",
+    "test": "bun test",
+    "lint": "biome check src/"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/mdast": "^4.0.4",
+    "typescript": "5.9.2"
+  },
+  "dependencies": {
+    "lines-and-columns": "^2.0.4",
+    "mdast-util-from-markdown": "^2.0.2",
+    "mdast-util-to-string": "^4.0.0",
+    "unist-util-visit": "^5.1.0"
+  }
+}

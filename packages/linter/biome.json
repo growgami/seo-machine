@@ -1,0 +1,28 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.3.10/schema.json",
+  "root": false,
+  "extends": "//",
+  "linter": {
+    "rules": {
+      "style": {
+        "noRestrictedImports": {
+          "level": "error",
+          "options": {
+            "paths": {
+              "lexical": "Core linter package must not depend on Lexical. Use adapters instead.",
+              "@lexical/list": "Core linter package must not depend on Lexical. Use adapters instead.",
+              "@lexical/rich-text": "Core linter package must not depend on Lexical. Use adapters instead.",
+              "@lexical/react": "Core linter package must not depend on Lexical. Use adapters instead.",
+              "@lexical/markdown": "Core linter package must not depend on Lexical. Use adapters instead.",
+              "@lexical/selection": "Core linter package must not depend on Lexical. Use adapters instead.",
+              "@lexical/utils": "Core linter package must not depend on Lexical. Use adapters instead.",
+              "@lexical/code": "Core linter package must not depend on Lexical. Use adapters instead.",
+              "@lexical/link": "Core linter package must not depend on Lexical. Use adapters instead.",
+              "@lexical/table": "Core linter package must not depend on Lexical. Use adapters instead."
+            }
+          }
+        }
+      }
+    }
+  }
+}

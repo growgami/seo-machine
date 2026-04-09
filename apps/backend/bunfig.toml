@@ -1,0 +1,7 @@
+# Bun configuration for the backend package
+# https://bun.sh/docs/runtime/bunfig
+
+[test]
+# Preload scripts run BEFORE any test files are loaded.
+# This is where we inject mock environment variables.
+preload = ["./test/preload.ts"]

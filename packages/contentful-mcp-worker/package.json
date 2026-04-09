@@ -1,0 +1,17 @@
+{
+  "name": "@seo-machine/contentful-mcp-worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "check-types": "echo 'skip: no TypeScript source yet'"
+  },
+  "dependencies": {
+    "@contentful/mcp-server": "^1.7.9",
+    "@modelcontextprotocol/sdk": "^1.17.4",
+    "zod": "^4.2.1"
+  }
+}

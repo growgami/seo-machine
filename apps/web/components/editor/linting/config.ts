@@ -1,0 +1,1 @@
+export const LINTER_DEBOUNCE_TIME = 100;
