@@ -1,11 +1,11 @@
 import type { NanoclawEnv } from "./env";
-import type { LcmClient } from "./lcm-client";
+import type { BackendClient } from "./backend-client";
 import { cors } from "@elysiajs/cors";
 import * as Sentry from "@sentry/bun";
 import { Elysia, t } from "elysia";
 
 import { env as defaultEnv } from "./env";
-import { lcmClient as defaultLcmClient, LcmClientError } from "./lcm-client";
+import { backendClient as defaultBackendClient, BackendClientError } from "./backend-client";
 import { verifySignature } from "./verify-signature";
 import {
   createHash,
@@ -17,7 +17,7 @@ type Logger = Pick<typeof console, "error" | "info" | "warn">;
 
 interface CreateNanoclawAppOptions {
   env?: NanoclawEnv;
-  lcm?: LcmClient;
+  backend?: BackendClient;
   logger?: Logger;
 }
 
@@ -64,7 +64,7 @@ function getRequestIdFromRequest(request: Request): string {
   return request.headers.get("x-request-id") ?? randomUUID();
 }
 
-function normalizeUpstreamErrorStatus(error: LcmClientError): number {
+function normalizeUpstreamErrorStatus(error: BackendClientError): number {
   if (error.code === "upstream_timeout") return 504;
   if (error.code === "upstream_network_error") return 503;
   return 502;
@@ -77,7 +77,7 @@ function sanitizeUpstreamBody(value?: string): string | undefined {
 
 export function createNanoclawApp(options: CreateNanoclawAppOptions = {}) {
   const env = options.env ?? defaultEnv;
-  const lcm = options.lcm ?? defaultLcmClient;
+  const backend = options.backend ?? defaultBackendClient;
   const logger = options.logger ?? console;
 
   Sentry.init({
@@ -140,7 +140,7 @@ export function createNanoclawApp(options: CreateNanoclawAppOptions = {}) {
     .onError(({ code, error, set, request, path }) => {
       const requestId = getRequestIdFromRequest(request);
 
-      if (error instanceof LcmClientError) {
+      if (error instanceof BackendClientError) {
         logger.error("[nanoclaw] upstream request failed", {
           requestId,
           path,
@@ -155,7 +155,7 @@ export function createNanoclawApp(options: CreateNanoclawAppOptions = {}) {
           requestId,
           normalizeUpstreamErrorStatus(error),
           error.code,
-          "LCM backend request failed",
+          "Backend backend request failed",
           env.NODE_ENV !== "production"
             ? {
                 method: error.method,
@@ -206,7 +206,7 @@ export function createNanoclawApp(options: CreateNanoclawAppOptions = {}) {
       set.headers["x-request-id"] = requestId;
       let backendStatus: "ok" | "error" = "error";
       try {
-        const health = await lcm.health();
+        const health = await backend.health();
         backendStatus = health?.status === "ok" ? "ok" : "error";
       } catch {
         backendStatus = "error";
@@ -292,7 +292,7 @@ export function createNanoclawApp(options: CreateNanoclawAppOptions = {}) {
         const autoApprove = body.autoApprove ?? true;
         const approvalGates = autoApprove ? [] : [0, 6];
 
-        await lcm.saveMetadata(workflowId, {
+        await backend.saveMetadata(workflowId, {
           title: body.topic,
           keywords: body.keywords ?? body.topic,
           topic: body.topic,
@@ -303,7 +303,7 @@ export function createNanoclawApp(options: CreateNanoclawAppOptions = {}) {
           targetAudience: body.targetAudience,
         });
 
-        const pipeline = await lcm.createPipeline({
+        const pipeline = await backend.createPipeline({
           topic: body.topic,
           workflowId,
           publishTarget: body.publishTarget ?? "none",
@@ -320,7 +320,7 @@ export function createNanoclawApp(options: CreateNanoclawAppOptions = {}) {
         });
 
         if (autoApprove) {
-          const approval = await lcm.approvePipelineStep(
+          const approval = await backend.approvePipelineStep(
             pipeline.pipelineId,
             0,
           );
@@ -379,7 +379,7 @@ export function createNanoclawApp(options: CreateNanoclawAppOptions = {}) {
     )
 
     .get("/status/:id", async ({ params }) => {
-      const workflowStatus = await lcm.getWorkflowStatus(params.id);
+      const workflowStatus = await backend.getWorkflowStatus(params.id);
       return {
         workflowId: params.id,
         workflow: workflowStatus,
@@ -387,7 +387,7 @@ export function createNanoclawApp(options: CreateNanoclawAppOptions = {}) {
     })
 
     .get("/status/pipeline/:pipelineId", async ({ params }) => {
-      const state = await lcm.getPipelineState(params.pipelineId);
+      const state = await backend.getPipelineState(params.pipelineId);
       return {
         pipelineId: params.pipelineId,
         pipeline: state,
@@ -396,15 +396,15 @@ export function createNanoclawApp(options: CreateNanoclawAppOptions = {}) {
 
     .get("/content/:id", async ({ params }) => {
       const [content, seo, images, snapshot] = await Promise.all([
-        lcm.getContent(params.id).catch(() => ({ data: null })),
-        lcm.getSeo(params.id).catch(() => ({ data: null })),
-        lcm.getImages(params.id).catch(() => ({ data: [] })),
-        lcm.getSnapshot(params.id).catch(() => ({ data: null })),
+        backend.getContent(params.id).catch(() => ({ data: null })),
+        backend.getSeo(params.id).catch(() => ({ data: null })),
+        backend.getImages(params.id).catch(() => ({ data: [] })),
+        backend.getSnapshot(params.id).catch(() => ({ data: null })),
       ]);
 
       const stepResults = await Promise.allSettled(
         Array.from({ length: 8 }, (_, index) =>
-          lcm.getStepData(params.id, index),
+          backend.getStepData(params.id, index),
         ),
       );
       const steps: Record<string, unknown> = {};
@@ -439,7 +439,7 @@ export function createNanoclawApp(options: CreateNanoclawAppOptions = {}) {
         );
       }
 
-      const data = await lcm.getStepData(params.id, stepNum);
+      const data = await backend.getStepData(params.id, stepNum);
       return { workflowId: params.id, step: stepNum, data };
     })
 
@@ -447,9 +447,9 @@ export function createNanoclawApp(options: CreateNanoclawAppOptions = {}) {
       "/publish/:id",
       async ({ params, body }) => {
         const [contentRes, seoRes, imagesRes] = await Promise.all([
-          lcm.getContent(params.id).catch(() => null),
-          lcm.getSeo(params.id).catch(() => null),
-          lcm.getImages(params.id).catch(() => ({ data: [] })),
+          backend.getContent(params.id).catch(() => null),
+          backend.getSeo(params.id).catch(() => null),
+          backend.getImages(params.id).catch(() => ({ data: [] })),
         ]);
 
         const content = (contentRes?.data ?? null) as {
@@ -475,7 +475,7 @@ export function createNanoclawApp(options: CreateNanoclawAppOptions = {}) {
           );
         }
 
-        const result = await lcm.publish(params.id, {
+        const result = await backend.publish(params.id, {
           content: content.content,
           seo: {
             title: seo.title,
@@ -507,7 +507,7 @@ export function createNanoclawApp(options: CreateNanoclawAppOptions = {}) {
     .post(
       "/approve/:pipelineId",
       async ({ params, body }) => {
-        return lcm.approvePipelineStep(params.pipelineId, body.step, {
+        return backend.approvePipelineStep(params.pipelineId, body.step, {
           target: body.target,
           metadata: body.metadata,
         });
@@ -522,10 +522,10 @@ export function createNanoclawApp(options: CreateNanoclawAppOptions = {}) {
     )
 
     .post("/cancel/:pipelineId", ({ params }) =>
-      lcm.cancelPipeline(params.pipelineId),
+      backend.cancelPipeline(params.pipelineId),
     )
 
-    .post("/keyword-research", ({ body }) => lcm.researchKeywords(body.topic), {
+    .post("/keyword-research", ({ body }) => backend.researchKeywords(body.topic), {
       body: t.Object({
         topic: t.String({ minLength: 1 }),
       }),
@@ -533,15 +533,15 @@ export function createNanoclawApp(options: CreateNanoclawAppOptions = {}) {
 
     .get("/list", ({ query }) => {
       const limit = Math.min(Math.max(Number(query?.limit) || 20, 1), 100);
-      return lcm.listWorkflows(limit);
+      return backend.listWorkflows(limit);
     })
 
     .get("/articles/published", ({ query }) => {
       const limit = Math.min(Math.max(Number(query?.limit) || 20, 1), 100);
-      return lcm.listPublishedArticles(limit);
+      return backend.listPublishedArticles(limit);
     })
 
-    .get("/models", () => lcm.getModels())
+    .get("/models", () => backend.getModels())
 
     .post("/intelligence", async ({ request, set }) => {
       const requestId = getRequestIdFromRequest(request);

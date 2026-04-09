@@ -1,9 +1,9 @@
 import { createNanoclawApp } from "../app";
 import {
   type CreatePipelineParams,
-  type LcmClient,
-  LcmClientError,
-} from "../lcm-client";
+  type BackendClient,
+  BackendClientError,
+} from "../backend-client";
 import { afterEach, beforeEach, describe, expect, it, mock } from "bun:test";
 import { createHmac } from "node:crypto";
 
@@ -21,7 +21,7 @@ function buildEnv(overrides: Record<string, string | number> = {}) {
   };
 }
 
-function createMockLcm(overrides: Partial<LcmClient> = {}): LcmClient {
+function createMockBackend(overrides: Partial<BackendClient> = {}): BackendClient {
   return {
     health: async () => ({ status: "ok" }),
     createPipeline: async () => ({
@@ -77,7 +77,7 @@ describe("nanoclaw app", () => {
   it("allows public health checks without auth", async () => {
     const app = createNanoclawApp({
       env: buildEnv(),
-      lcm: createMockLcm(),
+      backend: createMockBackend(),
       logger,
     });
 
@@ -92,7 +92,7 @@ describe("nanoclaw app", () => {
   it("rejects protected routes without auth", async () => {
     const app = createNanoclawApp({
       env: buildEnv(),
-      lcm: createMockLcm(),
+      backend: createMockBackend(),
       logger,
     });
 
@@ -115,7 +115,7 @@ describe("nanoclaw app", () => {
 
     const app = createNanoclawApp({
       env: buildEnv(),
-      lcm: createMockLcm({
+      backend: createMockBackend({
         createPipeline,
         approvePipelineStep,
       }),
@@ -168,7 +168,7 @@ describe("nanoclaw app", () => {
 
     const app = createNanoclawApp({
       env: buildEnv(),
-      lcm: createMockLcm({
+      backend: createMockBackend({
         createPipeline,
         approvePipelineStep,
       }),
@@ -203,9 +203,9 @@ describe("nanoclaw app", () => {
   it("maps upstream errors to consistent gateway errors", async () => {
     const app = createNanoclawApp({
       env: buildEnv(),
-      lcm: createMockLcm({
+      backend: createMockBackend({
         getPipelineState: async () => {
-          throw new LcmClientError({
+          throw new BackendClientError({
             code: "upstream_http_error",
             method: "GET",
             path: "/article/pipeline/pipe-123",
@@ -244,7 +244,7 @@ describe("nanoclaw app", () => {
 
     const app = createNanoclawApp({
       env: buildEnv(),
-      lcm: createMockLcm(),
+      backend: createMockBackend(),
       logger,
     });
 

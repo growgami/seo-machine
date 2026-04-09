@@ -6,7 +6,7 @@ const PIPELINE_CREATE_TIMEOUT_MS = 150_000;
 
 type FetchLike = typeof fetch;
 
-export class LcmClientError extends Error {
+export class BackendClientError extends Error {
   readonly code:
     | "upstream_http_error"
     | "upstream_network_error"
@@ -17,7 +17,7 @@ export class LcmClientError extends Error {
   readonly upstreamBody?: string;
 
   constructor(params: {
-    code: LcmClientError["code"];
+    code: BackendClientError["code"];
     method: string;
     path: string;
     message: string;
@@ -26,7 +26,7 @@ export class LcmClientError extends Error {
     cause?: unknown;
   }) {
     super(params.message, params.cause ? { cause: params.cause } : undefined);
-    this.name = "LcmClientError";
+    this.name = "BackendClientError";
     this.code = params.code;
     this.method = params.method;
     this.path = params.path;
@@ -44,7 +44,7 @@ export interface CreatePipelineParams {
   metadata?: Record<string, unknown>;
 }
 
-export interface LcmClient {
+export interface BackendClient {
   health(): Promise<Record<string, unknown>>;
   createPipeline(params: CreatePipelineParams): Promise<{
     pipelineId: string;
@@ -103,7 +103,7 @@ export interface LcmClient {
   getModels(): Promise<{ models: unknown[] }>;
 }
 
-export function createLcmClient(params?: {
+export function createBackendClient(params?: {
   baseUrl?: string;
   authKey?: string;
   fetchImpl?: FetchLike;
@@ -137,11 +137,11 @@ export function createLcmClient(params?: {
 
       if (!res.ok) {
         const text = await res.text();
-        throw new LcmClientError({
+        throw new BackendClientError({
           code: "upstream_http_error",
           method,
           path,
-          message: `LCM ${method} ${path} failed with status ${res.status}`,
+          message: `Backend ${method} ${path} failed with status ${res.status}`,
           upstreamStatus: res.status,
           upstreamBody: text.slice(0, 1_000),
         });
@@ -154,29 +154,29 @@ export function createLcmClient(params?: {
 
       return res.text() as unknown as T;
     } catch (error) {
-      if (error instanceof LcmClientError) throw error;
+      if (error instanceof BackendClientError) throw error;
 
       if (error instanceof DOMException && error.name === "TimeoutError") {
-        throw new LcmClientError({
+        throw new BackendClientError({
           code: "upstream_timeout",
           method,
           path,
-          message: `LCM ${method} ${path} timed out after ${timeoutMs}ms`,
+          message: `Backend ${method} ${path} timed out after ${timeoutMs}ms`,
           cause: error,
         });
       }
 
-      throw new LcmClientError({
+      throw new BackendClientError({
         code: "upstream_network_error",
         method,
         path,
-        message: `LCM ${method} ${path} failed before a response was received`,
+        message: `Backend ${method} ${path} failed before a response was received`,
         cause: error,
       });
     }
   }
 
-  const client: LcmClient = {
+  const client: BackendClient = {
     health() {
       return request<Record<string, unknown>>(
         "GET",
@@ -310,4 +310,4 @@ export function createLcmClient(params?: {
   return client;
 }
 
-export const lcmClient = createLcmClient();
+export const backendClient = createBackendClient();

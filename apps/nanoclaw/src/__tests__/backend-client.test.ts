@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, it, mock } from "bun:test";
 
-import { createLcmClient } from "../lcm-client";
+import { createBackendClient } from "../backend-client";
 
-describe("lcm-client timeouts", () => {
+describe("backend-client timeouts", () => {
   const originalTimeout = AbortSignal.timeout;
 
   afterEach(() => {
@@ -16,7 +16,7 @@ describe("lcm-client timeouts", () => {
       return new AbortController().signal;
     });
 
-    const client = createLcmClient({
+    const client = createBackendClient({
       baseUrl: "https://backend.test",
       fetchImpl: mock(
         async () =>
@@ -38,7 +38,7 @@ describe("lcm-client timeouts", () => {
       return new AbortController().signal;
     });
 
-    const client = createLcmClient({
+    const client = createBackendClient({
       baseUrl: "https://backend.test",
       fetchImpl: mock(
         async () =>
