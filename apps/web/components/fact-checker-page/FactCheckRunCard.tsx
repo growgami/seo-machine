@@ -7,7 +7,6 @@ import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { formatDistanceToNow } from "@/lib/utils/date";
 
 import {
@@ -29,12 +28,12 @@ interface FactCheckRunCardProps {
   onDeleted: (id: string) => void;
 }
 
-const statusColors: Record<string, string> = {
-  pending: "bg-zinc-500/15 text-zinc-600 dark:text-zinc-400",
-  extracting: "bg-blue-500/15 text-blue-600 dark:text-blue-400",
-  verifying: "bg-amber-500/15 text-amber-600 dark:text-amber-400",
-  complete: "bg-green-500/15 text-green-600 dark:text-green-400",
-  error: "bg-red-500/15 text-red-600 dark:text-red-400",
+const statusClasses: Record<string, string> = {
+  pending: "bg-[var(--surface-2)] text-[var(--studio-text-3)]",
+  extracting: "bg-[var(--studio-accent-bg)] text-[var(--studio-accent)]",
+  verifying: "bg-[var(--studio-warning-bg)] text-[var(--studio-warning)]",
+  complete: "bg-[var(--studio-success-bg)] text-[var(--studio-success)]",
+  error: "bg-[var(--studio-error-bg)] text-[var(--studio-error)]",
 };
 
 export function FactCheckRunCard({
@@ -85,53 +84,47 @@ export function FactCheckRunCard({
       : run.status;
 
   return (
-    <Card className="group hover:shadow-md transition-shadow duration-200">
-      <Link href={`/fact-checker/${run.id}`}>
-        <CardHeader className="pb-3">
-          <div className="flex items-start justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <h3 className="font-semibold text-lg line-clamp-1 hover:text-primary transition-colors">
-                {run.title}
-              </h3>
-              <span
-                className={`px-2 py-0.5 text-xs font-medium rounded-full whitespace-nowrap ${statusColors[run.status] ?? statusColors.pending}`}
-              >
-                {statusLabel}
-              </span>
-            </div>
-            <div className="flex items-center gap-1">
-              {run.status === "error" && (
-                <Button
-                  variant="ghost"
-                  size="icon-sm"
-                  onClick={handleRetry}
-                  className="opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-200 flex-shrink-0 text-muted-foreground hover:text-primary hover:bg-primary/10"
-                >
-                  <HugeiconsIcon icon={RepeatIcon} className="w-4 h-4" />
-                </Button>
-              )}
+    <div className="hover-card bg-[var(--surface-1)] border border-[var(--studio-border)] rounded-xl group">
+      <Link href={`/fact-checker/${run.id}`} className="block p-5">
+        <div className="flex items-start justify-between gap-3 mb-3">
+          <span
+            className={`px-2.5 py-0.5 rounded-full text-xs font-medium whitespace-nowrap ${statusClasses[run.status] ?? statusClasses.pending}`}
+          >
+            {statusLabel}
+          </span>
+          <div className="flex items-center gap-1 -mt-1 -mr-1">
+            {run.status === "error" && (
               <Button
                 variant="ghost"
                 size="icon-sm"
-                onClick={handleDelete}
-                className="opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-200 flex-shrink-0 text-muted-foreground hover:text-destructive hover:bg-destructive/10"
+                onClick={handleRetry}
+                className="opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-200 flex-shrink-0 text-[var(--studio-text-3)] hover:text-[var(--studio-accent)] hover:bg-[var(--studio-accent-bg)]"
               >
-                <HugeiconsIcon icon={Delete02Icon} className="w-4 h-4" />
+                <HugeiconsIcon icon={RepeatIcon} className="w-4 h-4" />
               </Button>
-            </div>
+            )}
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              onClick={handleDelete}
+              className="opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-200 flex-shrink-0 text-[var(--studio-text-3)] hover:text-[var(--studio-error)] hover:bg-[var(--studio-error-bg)]"
+            >
+              <HugeiconsIcon icon={Delete02Icon} className="w-4 h-4" />
+            </Button>
           </div>
-        </CardHeader>
-        <CardContent className="pt-0">
-          <div className="flex items-center gap-4 text-sm text-muted-foreground">
-            <div>
-              Created{" "}
-              {formatDistanceToNow(new Date(run.createdAt), {
-                addSuffix: true,
-              })}
-            </div>
-          </div>
-        </CardContent>
+        </div>
+        <h3 className="font-medium text-[var(--studio-text-1)] text-sm line-clamp-1 mb-3">
+          {run.title}
+        </h3>
+        <div className="flex items-center gap-3 text-xs text-[var(--studio-text-3)]">
+          <span>
+            Created{" "}
+            {formatDistanceToNow(new Date(run.createdAt), {
+              addSuffix: true,
+            })}
+          </span>
+        </div>
       </Link>
-    </Card>
+    </div>
   );
 }

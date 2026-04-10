@@ -6,7 +6,6 @@ import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
-import { Card, CardTitle } from "@/components/ui/card";
 import {
   Empty,
   EmptyContent,
@@ -131,15 +130,13 @@ export function ImageGenerationListPage() {
   if (isLoading) {
     return (
       <div className="min-h-screen">
-        <div className="max-w-desktop mx-auto py-6 sm:px-6 lg:px-8">
-          <Card className="p-8">
-            <div className="flex items-center justify-center">
-              <Spinner className="w-8 h-8" />
-              <span className="ml-2 text-muted-foreground">
-                Loading image generations...
-              </span>
-            </div>
-          </Card>
+        <div className="max-w-5xl mx-auto px-6 lg:px-10 py-8">
+          <div className="flex items-center justify-center py-16">
+            <Spinner className="w-8 h-8" />
+            <span className="ml-2 text-[var(--studio-text-2)]">
+              Loading image generations...
+            </span>
+          </div>
         </div>
       </div>
     );
@@ -147,83 +144,81 @@ export function ImageGenerationListPage() {
 
   return (
     <div className="min-h-screen">
-      <div className="mx-auto max-w-desktop py-6 sm:px-6 lg:px-8">
-        <div className="py-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <CardTitle className="text-2xl">Image Generation</CardTitle>
-              <p className="text-sm text-muted-foreground mt-1">
-                Generate AI images from article descriptions.
-              </p>
-            </div>
-            <Button
-              onClick={handleCreateTask}
-              disabled={isCreating}
-              className="shrink-0"
-            >
-              {isCreating ? (
-                <>
-                  <Spinner className="w-4 h-4 mr-2" />
-                  Creating...
-                </>
-              ) : (
-                "New Generation"
-              )}
-            </Button>
+      <div className="max-w-5xl mx-auto px-6 lg:px-10 py-8">
+        <div className="flex items-center justify-between mb-8">
+          <div>
+            <h1 className="text-xl font-semibold text-[var(--studio-text-1)]">
+              Image Generation
+            </h1>
+            <p className="text-sm text-[var(--studio-text-2)] mt-1">
+              Generate AI images from article descriptions.
+            </p>
           </div>
+          <Button
+            onClick={handleCreateTask}
+            disabled={isCreating}
+            className="shrink-0"
+          >
+            {isCreating ? (
+              <>
+                <Spinner className="w-4 h-4 mr-2" />
+                Creating...
+              </>
+            ) : (
+              "New Generation"
+            )}
+          </Button>
         </div>
 
         {isError ? (
-          <Card className="p-8">
-            <div className="text-center space-y-3">
-              <p className="text-muted-foreground">
-                Failed to load image generations. Please try again.
-              </p>
-              <Button variant="outline" onClick={loadTasks}>
-                Retry
-              </Button>
-            </div>
-          </Card>
+          <div className="flex flex-col items-center justify-center py-16 text-center">
+            <p className="text-sm text-[var(--studio-text-2)] mb-6">
+              Failed to load image generations. Please try again.
+            </p>
+            <Button variant="outline" onClick={loadTasks}>
+              Retry
+            </Button>
+          </div>
         ) : tasks.length === 0 ? (
-          <Card className="p-4">
-            <Empty>
-              <EmptyHeader>
-                <EmptyMedia variant="icon">
-                  <svg
-                    className="w-8 h-8"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
-                    />
-                  </svg>
-                </EmptyMedia>
-                <EmptyTitle>No image generations yet</EmptyTitle>
-                <EmptyDescription>
-                  Create your first image generation to get started.
-                </EmptyDescription>
-              </EmptyHeader>
-              <EmptyContent>
-                <Button onClick={handleCreateTask} disabled={isCreating}>
-                  {isCreating ? (
-                    <>
-                      <Spinner className="w-4 h-4 mr-2" />
-                      Creating...
-                    </>
-                  ) : (
-                    "Create your first generation"
-                  )}
-                </Button>
-              </EmptyContent>
-            </Empty>
-          </Card>
+          <Empty>
+            <EmptyHeader>
+              <EmptyMedia variant="icon">
+                <svg
+                  className="size-12 text-[var(--studio-text-3)]"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
+                  />
+                </svg>
+              </EmptyMedia>
+              <EmptyTitle className="text-lg font-medium text-[var(--studio-text-1)] mb-2">
+                No image generations yet
+              </EmptyTitle>
+              <EmptyDescription className="text-sm text-[var(--studio-text-2)] mb-6 max-w-sm">
+                Create your first image generation to get started.
+              </EmptyDescription>
+            </EmptyHeader>
+            <EmptyContent>
+              <Button onClick={handleCreateTask} disabled={isCreating}>
+                {isCreating ? (
+                  <>
+                    <Spinner className="w-4 h-4 mr-2" />
+                    Creating...
+                  </>
+                ) : (
+                  "Create your first generation"
+                )}
+              </Button>
+            </EmptyContent>
+          </Empty>
         ) : (
-          <div className="grid gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {tasks.map((task) => (
               <ImageGenerationCard
                 key={task.id}

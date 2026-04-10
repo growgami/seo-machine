@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
-import { Card, CardTitle } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import {
   Empty,
   EmptyContent,
@@ -53,15 +53,13 @@ export function FactCheckListPage() {
   if (isLoading) {
     return (
       <div className="min-h-screen">
-        <div className="max-w-desktop mx-auto py-6 sm:px-6 lg:px-8">
-          <Card className="p-8">
-            <div className="flex items-center justify-center">
-              <Spinner className="w-8 h-8" />
-              <span className="ml-2 text-muted-foreground">
-                Loading fact checks...
-              </span>
-            </div>
-          </Card>
+        <div className="max-w-5xl mx-auto px-6 lg:px-10 py-8">
+          <div className="flex items-center justify-center py-16">
+            <Spinner className="w-8 h-8" />
+            <span className="ml-2 text-[var(--studio-text-2)]">
+              Loading fact checks...
+            </span>
+          </div>
         </div>
       </div>
     );
@@ -70,17 +68,15 @@ export function FactCheckListPage() {
   if (isError) {
     return (
       <div className="min-h-screen">
-        <div className="max-w-desktop mx-auto py-6 sm:px-6 lg:px-8">
-          <Card className="p-8">
-            <div className="flex flex-col items-center justify-center gap-4">
-              <p className="text-muted-foreground">
-                Failed to load fact checks.
-              </p>
-              <Button onClick={() => refetch()} variant="outline">
-                Retry
-              </Button>
-            </div>
-          </Card>
+        <div className="max-w-5xl mx-auto px-6 lg:px-10 py-8">
+          <div className="flex flex-col items-center justify-center py-16 text-center">
+            <p className="text-sm text-[var(--studio-text-2)] mb-6">
+              Failed to load fact checks. Please try again.
+            </p>
+            <Button onClick={() => refetch()} variant="outline">
+              Retry
+            </Button>
+          </div>
         </div>
       </div>
     );
@@ -88,28 +84,30 @@ export function FactCheckListPage() {
 
   return (
     <div className="min-h-screen">
-      <div className="mx-auto max-w-desktop py-6 sm:px-6 lg:px-8">
-        <div className="py-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <CardTitle className="text-2xl">Fact Checker</CardTitle>
-              <p className="text-sm text-muted-foreground mt-1">
-                Verify the accuracy of article claims with AI-powered fact
-                checking.
-              </p>
-            </div>
-            {!showInput && (
-              <Button className="shrink-0" onClick={() => setShowInput(true)}>
-                New Check
-              </Button>
-            )}
+      <div className="max-w-5xl mx-auto px-6 lg:px-10 py-8">
+        <div className="flex items-center justify-between mb-8">
+          <div>
+            <h1 className="text-xl font-semibold text-[var(--studio-text-1)]">
+              Fact Checker
+            </h1>
+            <p className="text-sm text-[var(--studio-text-2)] mt-1">
+              Verify the accuracy of article claims with AI-powered fact
+              checking.
+            </p>
           </div>
+          {!showInput && (
+            <Button className="shrink-0" onClick={() => setShowInput(true)}>
+              New Check
+            </Button>
+          )}
         </div>
 
         {showInput && user && (
           <Card className="p-6 mb-6">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-semibold">New Fact Check</h3>
+              <h3 className="text-lg font-semibold text-[var(--studio-text-1)]">
+                New Fact Check
+              </h3>
               <Button
                 variant="ghost"
                 size="sm"
@@ -123,36 +121,36 @@ export function FactCheckListPage() {
         )}
 
         {!runs || runs.length === 0 ? (
-          <Card className="p-4">
-            <Empty>
-              <EmptyHeader>
-                <EmptyMedia variant="icon">
-                  <svg
-                    className="w-8 h-8"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-                    />
-                  </svg>
-                </EmptyMedia>
-                <EmptyTitle>No fact checks yet</EmptyTitle>
-                <EmptyDescription>
-                  Start your first check to verify article claims!
-                </EmptyDescription>
-              </EmptyHeader>
-              <EmptyContent>
-                <Button onClick={() => setShowInput(true)}>New Check</Button>
-              </EmptyContent>
-            </Empty>
-          </Card>
+          <Empty>
+            <EmptyHeader>
+              <EmptyMedia variant="icon">
+                <svg
+                  className="size-12 text-[var(--studio-text-3)]"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  />
+                </svg>
+              </EmptyMedia>
+              <EmptyTitle className="text-lg font-medium text-[var(--studio-text-1)] mb-2">
+                No fact checks yet
+              </EmptyTitle>
+              <EmptyDescription className="text-sm text-[var(--studio-text-2)] mb-6 max-w-sm">
+                Start your first check to verify article claims.
+              </EmptyDescription>
+            </EmptyHeader>
+            <EmptyContent>
+              <Button onClick={() => setShowInput(true)}>New Check</Button>
+            </EmptyContent>
+          </Empty>
         ) : (
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {runs.map((run) => (
               <FactCheckRunCard
                 key={run.id}
