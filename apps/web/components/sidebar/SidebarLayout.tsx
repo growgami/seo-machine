@@ -72,7 +72,7 @@ function SidebarEdgeTrigger() {
           variant="ghost"
           size="icon-sm"
           onClick={toggleSidebar}
-          className="bg-sidebar hover:bg-sidebar-accent shadow-lg border rounded-full transition-colors duration-150 mr-6"
+          className="bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--studio-border)] hover:border-[var(--studio-border-hover)] shadow-lg rounded-full transition-colors duration-150 mr-6"
         >
           <HugeiconsIcon
             icon={isOpen ? ArrowLeft01Icon : ArrowRight01Icon}
