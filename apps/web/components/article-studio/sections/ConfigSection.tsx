@@ -98,12 +98,16 @@ export function ConfigSection() {
 
   return (
     <div className="max-w-lg mx-auto w-full">
-      <div className="bg-card rounded-2xl border border-border p-6">
+      <div
+        className="rounded-2xl p-6"
+        style={{
+          background: "var(--surface-1)",
+          border: "1px solid var(--studio-border)",
+        }}
+      >
         <div className="mb-6">
-          <h1 className="text-xl font-semibold tracking-tight text-foreground">
-            New Article
-          </h1>
-          <p className="text-[14px] text-muted-foreground mt-1">
+          <h1 className="text-heading">New Article</h1>
+          <p className="text-caption mt-1">
             Configure your article parameters to start the generation pipeline.
           </p>
         </div>
@@ -112,7 +116,8 @@ export function ConfigSection() {
           <div className="flex flex-col gap-1.5">
             <Label
               htmlFor="topic"
-              className="text-[13px] font-medium text-foreground"
+              className="text-[13px] font-medium"
+              style={{ color: "var(--studio-text-1)" }}
             >
               Topic / Keyword
             </Label>
@@ -129,7 +134,8 @@ export function ConfigSection() {
           <div className="flex flex-col gap-1.5">
             <Label
               htmlFor="article-type"
-              className="text-[13px] font-medium text-foreground"
+              className="text-[13px] font-medium"
+              style={{ color: "var(--studio-text-1)" }}
             >
               Article Type
             </Label>
@@ -155,7 +161,8 @@ export function ConfigSection() {
           <div className="flex flex-col gap-1.5">
             <Label
               htmlFor="target-length"
-              className="text-[13px] font-medium text-foreground"
+              className="text-[13px] font-medium"
+              style={{ color: "var(--studio-text-1)" }}
             >
               Target Length
             </Label>
@@ -181,7 +188,8 @@ export function ConfigSection() {
           <div className="flex flex-col gap-1.5">
             <Label
               htmlFor="tone"
-              className="text-[13px] font-medium text-foreground"
+              className="text-[13px] font-medium"
+              style={{ color: "var(--studio-text-1)" }}
             >
               Tone
             </Label>
@@ -204,7 +212,8 @@ export function ConfigSection() {
           <div className="flex flex-col gap-1.5">
             <Label
               htmlFor="target-audience"
-              className="text-[13px] font-medium text-foreground"
+              className="text-[13px] font-medium"
+              style={{ color: "var(--studio-text-1)" }}
             >
               Target Audience{" "}
               <span className="text-muted-foreground font-normal">
@@ -223,7 +232,8 @@ export function ConfigSection() {
           <div className="flex flex-col gap-1.5">
             <Label
               htmlFor="brand-voice"
-              className="text-[13px] font-medium text-foreground"
+              className="text-[13px] font-medium"
+              style={{ color: "var(--studio-text-1)" }}
             >
               Brand Voice{" "}
               <span className="text-muted-foreground font-normal">
@@ -236,7 +246,12 @@ export function ConfigSection() {
               onChange={(e) => setBrandVoice(e.target.value)}
               placeholder="Describe your brand positioning and voice..."
               rows={3}
-              className="w-full bg-background border border-border text-foreground rounded-lg px-3 py-2 text-sm resize-none focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/20 placeholder:text-muted-foreground/50 transition-colors duration-150"
+              className="w-full rounded-lg px-3 py-2 text-sm resize-none focus:outline-none transition-colors duration-150"
+              style={{
+                background: "var(--surface-2)",
+                border: "1px solid var(--studio-border)",
+                color: "var(--studio-text-1)",
+              }}
             />
           </div>
 

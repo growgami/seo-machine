@@ -334,7 +334,7 @@ export function StudioLayout({ workflowId }: StudioLayoutProps) {
           }}
         >
           {hasRunningStep && (
-            <div className="studio-status-pill">
+            <div className="studio-status-pill" data-status="running">
               <span className="studio-status-dot" />
               Running
             </div>
