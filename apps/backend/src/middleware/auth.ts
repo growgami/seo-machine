@@ -4,7 +4,7 @@ import { Elysia } from "elysia";
 import { env } from "../env";
 
 const PUBLIC_PATHS = new Set(["/health"]);
-const WS_TICKET_SECRET = process.env.WS_TICKET_SECRET || env.API_AUTH_KEY || "";
+const WS_TICKET_SECRET = process.env.WS_TICKET_SECRET || "";
 
 export const authMiddleware = new Elysia({ name: "auth" }).onBeforeHandle(
   { as: "global" },
