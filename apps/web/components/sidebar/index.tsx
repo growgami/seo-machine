@@ -157,7 +157,7 @@ export function AppSidebar() {
                   <span className="truncate font-semibold">
                     {user?.name ?? "User"}
                   </span>
-                  <span className="truncate text-xs text-muted-foreground">
+                  <span className="truncate text-xs text-[var(--studio-text-3)]">
                     {user?.email ?? ""}
                   </span>
                 </div>
