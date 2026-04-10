@@ -30,8 +30,14 @@ export async function GET() {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  // Issue a short-lived signed ticket instead of the permanent API key
-  const ticket = generateTicket(token);
+  // Hash the session token before using as userId claim — avoids leaking
+  // the raw token value into the ticket payload
+  const userId = crypto
+    .createHash("sha256")
+    .update(token)
+    .digest("hex")
+    .slice(0, 16);
+  const ticket = generateTicket(userId);
 
   return NextResponse.json({
     wsUrl: API_URL.replace(/^http/, "ws"),

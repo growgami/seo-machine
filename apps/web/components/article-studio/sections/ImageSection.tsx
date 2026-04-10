@@ -104,9 +104,16 @@ export function ImageSection({ workflowId }: ImageSectionProps) {
   if (images.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-24 gap-3">
-        <div className="size-12 rounded-xl bg-muted border border-border flex items-center justify-center">
+        <div
+          className="size-12 rounded-xl flex items-center justify-center"
+          style={{
+            background: "var(--surface-2)",
+            border: "1px solid var(--studio-border)",
+          }}
+        >
           <svg
-            className="size-5 text-muted-foreground"
+            className="size-5"
+            style={{ color: "var(--studio-text-3)" }}
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -124,7 +131,7 @@ export function ImageSection({ workflowId }: ImageSectionProps) {
             />
           </svg>
         </div>
-        <p className="text-[13px] text-muted-foreground">No images yet.</p>
+        <p className="text-caption">No images yet.</p>
       </div>
     );
   }
@@ -132,12 +139,8 @@ export function ImageSection({ workflowId }: ImageSectionProps) {
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <h2 className="text-xl font-semibold tracking-tight text-foreground">
-          Article Images
-        </h2>
-        <p className="text-[14px] text-muted-foreground mt-1">
-          Review and manage generated images.
-        </p>
+        <h2 className="text-heading">Article Images</h2>
+        <p className="text-caption mt-1">Review and manage generated images.</p>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -180,17 +183,21 @@ export function ImageSection({ workflowId }: ImageSectionProps) {
               </div>
 
               <CardContent className="px-4 py-3 flex flex-col gap-2">
-                <span className="text-[12px] font-medium text-muted-foreground capitalize">
-                  {image.type}
-                </span>
+                <span className="text-overline capitalize">{image.type}</span>
 
                 {image.afterHeading && (
-                  <p className="text-[11px] text-muted-foreground/60 font-mono truncate">
+                  <p
+                    className="studio-mono text-[11px] truncate"
+                    style={{ color: "var(--studio-text-3)" }}
+                  >
                     after: {image.afterHeading}
                   </p>
                 )}
 
-                <p className="text-[12px] text-muted-foreground leading-relaxed">
+                <p
+                  className="text-[12px] leading-relaxed"
+                  style={{ color: "var(--studio-text-2)" }}
+                >
                   {image.alt}
                 </p>
 
@@ -291,7 +298,10 @@ export function ImageSection({ workflowId }: ImageSectionProps) {
                 )}
 
                 {!isEditing && (
-                  <div className="flex items-center gap-3 pt-2 border-t border-border mt-1">
+                  <div
+                    className="flex items-center gap-3 pt-2 mt-1"
+                    style={{ borderTop: "1px solid var(--studio-border)" }}
+                  >
                     <Button
                       variant="ghost"
                       size="xs"

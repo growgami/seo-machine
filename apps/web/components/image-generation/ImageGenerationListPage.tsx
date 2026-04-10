@@ -6,7 +6,6 @@ import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
-import { Card, CardTitle } from "@/components/ui/card";
 import {
   Empty,
   EmptyContent,
@@ -15,7 +14,9 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
+import { PageTransition } from "@/components/ui/page-transition";
 import { Spinner } from "@/components/ui/spinner";
+import { StaggerItem, StaggerList } from "@/components/ui/stagger-list";
 import { useAuth } from "@/lib/auth/hooks";
 import { PREVIEW_MODE } from "@/lib/preview-mode";
 import {
@@ -131,28 +132,28 @@ export function ImageGenerationListPage() {
   if (isLoading) {
     return (
       <div className="min-h-screen">
-        <div className="max-w-desktop mx-auto py-6 sm:px-6 lg:px-8">
-          <Card className="p-8">
-            <div className="flex items-center justify-center">
-              <Spinner className="w-8 h-8" />
-              <span className="ml-2 text-muted-foreground">
-                Loading image generations...
-              </span>
-            </div>
-          </Card>
+        <div className="max-w-5xl mx-auto px-6 lg:px-10 py-8">
+          <div className="flex items-center justify-center py-16">
+            <Spinner className="w-8 h-8" />
+            <span className="ml-2 text-[var(--studio-text-2)]">
+              Loading image generations...
+            </span>
+          </div>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen">
-      <div className="mx-auto max-w-desktop py-6 sm:px-6 lg:px-8">
-        <div className="py-4">
-          <div className="flex items-center justify-between">
+    <PageTransition>
+      <div className="min-h-screen">
+        <div className="max-w-5xl mx-auto px-6 lg:px-10 py-8">
+          <div className="flex items-center justify-between mb-8">
             <div>
-              <CardTitle className="text-2xl">Image Generation</CardTitle>
-              <p className="text-sm text-muted-foreground mt-1">
+              <h1 className="text-xl font-semibold text-[var(--studio-text-1)]">
+                Image Generation
+              </h1>
+              <p className="text-sm text-[var(--studio-text-2)] mt-1">
                 Generate AI images from article descriptions.
               </p>
             </div>
@@ -171,26 +172,22 @@ export function ImageGenerationListPage() {
               )}
             </Button>
           </div>
-        </div>
 
-        {isError ? (
-          <Card className="p-8">
-            <div className="text-center space-y-3">
-              <p className="text-muted-foreground">
+          {isError ? (
+            <div className="flex flex-col items-center justify-center py-16 text-center">
+              <p className="text-sm text-[var(--studio-text-2)] mb-6">
                 Failed to load image generations. Please try again.
               </p>
               <Button variant="outline" onClick={loadTasks}>
                 Retry
               </Button>
             </div>
-          </Card>
-        ) : tasks.length === 0 ? (
-          <Card className="p-4">
+          ) : tasks.length === 0 ? (
             <Empty>
               <EmptyHeader>
                 <EmptyMedia variant="icon">
                   <svg
-                    className="w-8 h-8"
+                    className="size-12 text-[var(--studio-text-3)]"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -203,8 +200,10 @@ export function ImageGenerationListPage() {
                     />
                   </svg>
                 </EmptyMedia>
-                <EmptyTitle>No image generations yet</EmptyTitle>
-                <EmptyDescription>
+                <EmptyTitle className="text-lg font-medium text-[var(--studio-text-1)] mb-2">
+                  No image generations yet
+                </EmptyTitle>
+                <EmptyDescription className="text-sm text-[var(--studio-text-2)] mb-6 max-w-sm">
                   Create your first image generation to get started.
                 </EmptyDescription>
               </EmptyHeader>
@@ -221,19 +220,20 @@ export function ImageGenerationListPage() {
                 </Button>
               </EmptyContent>
             </Empty>
-          </Card>
-        ) : (
-          <div className="grid gap-4">
-            {tasks.map((task) => (
-              <ImageGenerationCard
-                key={task.id}
-                task={task}
-                onArchive={handleArchiveTask}
-              />
-            ))}
-          </div>
-        )}
+          ) : (
+            <StaggerList className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {tasks.map((task) => (
+                <StaggerItem key={task.id}>
+                  <ImageGenerationCard
+                    task={task}
+                    onArchive={handleArchiveTask}
+                  />
+                </StaggerItem>
+              ))}
+            </StaggerList>
+          )}
+        </div>
       </div>
-    </div>
+    </PageTransition>
   );
 }

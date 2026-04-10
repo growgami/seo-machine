@@ -46,8 +46,8 @@ export function findSkipRegions(text: string): SkipRegion[] {
   }
 
   // Fenced code blocks: ```...``` or ~~~...~~~
-  // Match opening fence, any content, closing fence
-  const fencedCodeRegex = /^(```|~~~)[^\n]*\n[\s\S]*?\1/gm;
+  // Match opening fence, any content, closing fence (closing must be at line start)
+  const fencedCodeRegex = /^(```|~~~)[^\n]*\n[\s\S]*?^\1/gm;
   let match: RegExpExecArray | null;
 
   // biome-ignore lint/suspicious/noAssignInExpressions: standard regex iteration

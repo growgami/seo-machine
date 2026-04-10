@@ -2,7 +2,6 @@ import type { ArticleGeneration } from "@/db/schema";
 import Link from "next/link";
 
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { formatDistanceToNow } from "@/lib/utils/date";
 
 interface ArticleGenerationCardProps {
@@ -10,12 +9,12 @@ interface ArticleGenerationCardProps {
   onArchive?: (id: string) => void;
 }
 
-const statusColors: Record<string, string> = {
-  "not-started": "bg-zinc-500/15 text-zinc-600 dark:text-zinc-400",
-  pending: "bg-yellow-500/15 text-yellow-600 dark:text-yellow-400",
-  running: "bg-blue-500/15 text-blue-600 dark:text-blue-400",
-  complete: "bg-green-500/15 text-green-600 dark:text-green-400",
-  error: "bg-red-500/15 text-red-600 dark:text-red-400",
+const statusClasses: Record<string, string> = {
+  "not-started": "bg-[var(--surface-2)] text-[var(--studio-text-3)]",
+  pending: "bg-[var(--studio-warning-bg)] text-[var(--studio-warning)]",
+  running: "bg-[var(--studio-accent-bg)] text-[var(--studio-accent)]",
+  complete: "bg-[var(--studio-success-bg)] text-[var(--studio-success)]",
+  error: "bg-[var(--studio-error-bg)] text-[var(--studio-error)]",
 };
 
 export function ArticleGenerationCard({
@@ -34,51 +33,45 @@ export function ArticleGenerationCard({
   };
 
   return (
-    <Card className="group hover:shadow-md transition-shadow duration-200">
-      <Link href={`/article-generation/${task.id}`}>
-        <CardHeader className="pb-3">
-          <div className="flex items-start justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <h3 className="font-semibold text-lg line-clamp-2 hover:text-primary transition-colors">
-                {task.title}
-              </h3>
-              <span
-                className={`px-2 py-0.5 text-xs font-medium rounded-full ${statusColors[task.status] ?? statusColors.pending}`}
-              >
-                {task.status}
-              </span>
-            </div>
-            {onArchive && (
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={handleArchive}
-                className="opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-200 flex-shrink-0 text-muted-foreground hover:text-destructive hover:bg-destructive/10"
-              >
-                Archive
-              </Button>
-            )}
-          </div>
-        </CardHeader>
-        <CardContent className="pt-0">
-          <div className="flex items-center gap-4 text-sm text-muted-foreground">
-            <div>
-              Created{" "}
-              {formatDistanceToNow(new Date(task.createdAt), {
+    <div className="hover-card bg-[var(--surface-1)] border border-[var(--studio-border)] rounded-xl group">
+      <Link href={`/article-generation/${task.id}`} className="block p-5">
+        <div className="flex items-start justify-between gap-3 mb-3">
+          <span
+            className={`px-2.5 py-0.5 rounded-full text-xs font-medium ${statusClasses[task.status] ?? statusClasses.pending}`}
+          >
+            {task.status}
+          </span>
+          {onArchive && (
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={handleArchive}
+              className="opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-200 flex-shrink-0 text-[var(--studio-text-3)] hover:text-[var(--studio-error)] hover:bg-[var(--studio-error-bg)] -mt-1 -mr-1 h-7"
+            >
+              Archive
+            </Button>
+          )}
+        </div>
+        <h3 className="font-medium text-[var(--studio-text-1)] text-sm line-clamp-2 mb-3">
+          {task.title}
+        </h3>
+        <div className="flex items-center gap-3 text-xs text-[var(--studio-text-3)]">
+          <span>
+            Created{" "}
+            {formatDistanceToNow(new Date(task.createdAt), {
+              addSuffix: true,
+            })}
+          </span>
+          {task.updatedAt !== task.createdAt && (
+            <span>
+              Updated{" "}
+              {formatDistanceToNow(new Date(task.updatedAt), {
                 addSuffix: true,
               })}
-            </div>
-            {task.updatedAt !== task.createdAt && (
-              <div>
-                Updated{" "}
-                {formatDistanceToNow(new Date(task.updatedAt), {
-                  addSuffix: true,
-                })}
-              </div>
-            )}
-          </div>
-        </CardContent>
+            </span>
+          )}
+        </div>
       </Link>
-    </Card>
+    </div>
   );
 }

@@ -1,5 +1,6 @@
+"use client";
+
 import {
-  ArrowRight01Icon,
   File02Icon,
   FileAddIcon,
   Image01Icon,
@@ -10,80 +11,109 @@ import {
 import { HugeiconsIcon } from "@hugeicons/react";
 import Link from "next/link";
 
+import { PageTransition } from "@/components/ui/page-transition";
+import { StaggerItem, StaggerList } from "@/components/ui/stagger-list";
+
 const tools = [
   {
     title: "Article Generation",
     description: "AI-powered end-to-end article creation workflows",
     href: "/article-generation",
     icon: FileAddIcon,
-    color: "bg-primary/10 text-primary",
+    iconBg: "bg-[var(--studio-accent-bg)]",
+    iconColor: "text-[var(--studio-accent)]",
   },
   {
     title: "Article Review",
     description: "Review, lint, and manage drafted articles",
     href: "/article-review",
     icon: File02Icon,
-    color: "bg-blue-500/10 text-blue-600 dark:text-blue-400",
-  },
-  {
-    title: "Stateless Review Editor",
-    description: "Quick editor with linting, no save required",
-    href: "/article-review-stateless",
-    icon: PencilEdit02Icon,
-    color: "bg-violet-500/10 text-violet-600 dark:text-violet-400",
+    iconBg: "bg-[rgba(251,191,36,0.1)]",
+    iconColor: "text-[var(--studio-warning)]",
   },
   {
     title: "Fact Checker",
     description: "Verify claims with source-grounded analysis",
     href: "/fact-checker",
     icon: Search01Icon,
-    color: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
+    iconBg: "bg-[rgba(52,211,153,0.1)]",
+    iconColor: "text-[var(--studio-success)]",
   },
   {
     title: "Image Generation",
     description: "Generate and manage AI-powered visuals",
     href: "/image-generation",
     icon: Image01Icon,
-    color: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
+    iconBg: "bg-[rgba(248,113,113,0.1)]",
+    iconColor: "text-[var(--studio-error)]",
+  },
+  {
+    title: "Review Editor",
+    description: "Quick editor with linting, no save required",
+    href: "/article-review-stateless",
+    icon: PencilEdit02Icon,
+    iconBg: "bg-[rgba(96,165,250,0.1)]",
+    iconColor: "text-[var(--studio-info)]",
   },
 ];
 
 export default function HomePage() {
   return (
-    <div className="mx-auto max-w-4xl px-6 py-12 sm:px-8 sm:py-16">
-      <div className="mb-10">
-        <div className="flex items-center gap-2.5 mb-2">
-          <HugeiconsIcon icon={SparklesIcon} className="h-6 w-6 text-primary" />
-          <h1 className="text-2xl font-semibold tracking-tight">SEO Machine</h1>
-        </div>
-        <p className="text-muted-foreground text-sm">
-          AI-powered content studio
-        </p>
-      </div>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        {tools.map((tool) => (
-          <Link key={tool.href} href={tool.href} className="group block">
-            <div className="flex items-center gap-4 rounded-xl border border-border/60 bg-card p-6 transition-all duration-200 group-hover:scale-[1.02] group-hover:shadow-md group-hover:border-border">
-              <div
-                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${tool.color}`}
-              >
-                <HugeiconsIcon icon={tool.icon} className="h-5 w-5" />
+    <PageTransition>
+      <div className="px-6 lg:px-10 py-8">
+        <div className="max-w-5xl mx-auto">
+          {/* Welcome header */}
+          <div className="mb-10">
+            <div className="flex items-center gap-2.5 mb-3">
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--studio-accent-bg)]">
+                <HugeiconsIcon
+                  icon={SparklesIcon}
+                  className="h-4 w-4 text-[var(--studio-accent)]"
+                />
               </div>
-              <div className="flex-1 min-w-0">
-                <h2 className="text-sm font-medium">{tool.title}</h2>
-                <p className="text-muted-foreground text-xs mt-0.5 leading-relaxed">
-                  {tool.description}
-                </p>
-              </div>
-              <HugeiconsIcon
-                icon={ArrowRight01Icon}
-                className="h-4 w-4 shrink-0 text-muted-foreground/50 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-muted-foreground"
-              />
+              <span className="text-overline">Content Studio</span>
             </div>
-          </Link>
-        ))}
+            <h1 className="text-title text-[var(--studio-text-1)] mb-2">
+              SEO Machine
+            </h1>
+            <p className="text-body text-[var(--studio-text-2)] max-w-md">
+              AI-powered workflows for research, writing, fact-checking, and
+              publishing.
+            </p>
+          </div>
+
+          {/* Tool cards grid */}
+          <StaggerList className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {tools.map((tool) => (
+              <StaggerItem key={tool.href}>
+                <Link href={tool.href} className="group block">
+                  <div className="hover-card flex flex-col gap-4 rounded-xl border border-[var(--studio-border)] bg-[var(--surface-1)] p-5 h-full cursor-pointer">
+                    {/* Icon */}
+                    <div
+                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${tool.iconBg}`}
+                    >
+                      <HugeiconsIcon
+                        icon={tool.icon}
+                        className={`h-5 w-5 ${tool.iconColor}`}
+                      />
+                    </div>
+
+                    {/* Text */}
+                    <div className="flex-1">
+                      <h2 className="font-medium text-[var(--studio-text-1)] text-sm mb-1.5">
+                        {tool.title}
+                      </h2>
+                      <p className="text-body-sm text-[var(--studio-text-2)] leading-relaxed">
+                        {tool.description}
+                      </p>
+                    </div>
+                  </div>
+                </Link>
+              </StaggerItem>
+            ))}
+          </StaggerList>
+        </div>
       </div>
-    </div>
+    </PageTransition>
   );
 }

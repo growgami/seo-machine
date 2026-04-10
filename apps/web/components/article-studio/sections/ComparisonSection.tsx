@@ -7,7 +7,6 @@ import { Markdown } from "@/components/ui/markdown";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { cn } from "@/lib/utils";
 import {
   MODEL_DISPLAY_NAMES,
   type ModelKey,
@@ -69,9 +68,7 @@ export function ComparisonSection({
           <Skeleton className="h-2 rounded-full w-1/2" />
           <Skeleton className="h-2 rounded-full w-2/3" />
         </CardContent>
-        <p className="text-[14px] text-muted-foreground">
-          Models are writing the article…
-        </p>
+        <p className="text-caption">Models are writing the article…</p>
       </Card>
     );
   }
@@ -80,9 +77,7 @@ export function ComparisonSection({
     return (
       <Card className="flex flex-col items-center justify-center py-24 rounded-xl">
         <CardContent>
-          <p className="text-[14px] text-muted-foreground">
-            No article drafts available yet.
-          </p>
+          <p className="text-caption">No article drafts available yet.</p>
         </CardContent>
       </Card>
     );
@@ -91,10 +86,8 @@ export function ComparisonSection({
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <h2 className="text-xl font-semibold tracking-tight text-foreground">
-          Select the Best Draft
-        </h2>
-        <p className="text-[14px] text-muted-foreground mt-1">
+        <h2 className="text-heading">Select the Best Draft</h2>
+        <p className="text-caption mt-1">
           {originalContent
             ? "Winner selected. You can change it by selecting another."
             : "Pick the draft you want to edit and publish."}
@@ -131,11 +124,20 @@ export function ComparisonSection({
                   <span className="text-[13px] font-medium text-foreground">
                     {MODEL_DISPLAY_NAMES[key as ModelKey] ?? key}
                   </span>
-                  <span className="font-mono text-[12px] tabular-nums text-muted-foreground">
+                  <span
+                    className="studio-mono text-[12px] tabular-nums"
+                    style={{ color: "var(--studio-text-3)" }}
+                  >
                     {wordCount.toLocaleString()} words
                   </span>
                   {isWinner && (
-                    <span className="text-[11px] font-medium text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/30 rounded px-1.5 py-0.5">
+                    <span
+                      className="text-[11px] font-medium rounded px-1.5 py-0.5"
+                      style={{
+                        color: "var(--studio-success)",
+                        background: "var(--studio-success-bg)",
+                      }}
+                    >
                       Winner
                     </span>
                   )}
@@ -145,12 +147,19 @@ export function ComparisonSection({
                   variant="outline"
                   size="sm"
                   onClick={() => handleSelectWinner(key)}
-                  className={cn(
-                    "rounded-lg border border-border text-[13px] transition-colors duration-150",
+                  className="rounded-lg text-[13px] transition-colors duration-150"
+                  style={
                     isWinner
-                      ? "text-emerald-600 dark:text-emerald-400 border-emerald-200 dark:border-emerald-800 hover:bg-emerald-50 dark:hover:bg-emerald-950/30"
-                      : "hover:bg-foreground hover:text-background",
-                  )}
+                      ? {
+                          color: "var(--studio-success)",
+                          borderColor: "var(--studio-success)",
+                          background: "var(--studio-success-bg)",
+                        }
+                      : {
+                          borderColor: "var(--studio-border)",
+                          color: "var(--studio-text-2)",
+                        }
+                  }
                 >
                   {isWinner ? "Selected" : "Select as Winner"}
                 </Button>

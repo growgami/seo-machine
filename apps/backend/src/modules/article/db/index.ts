@@ -257,9 +257,11 @@ async function setMetadata(workflowId: string, metadata: WorkflowMetadataDto) {
 
     await PromptRepository.ensureDefaults(workflowId);
   } catch (e) {
-    console.error(
-      `[DB] Context/prompt setup failed for ${workflowId}: ${(e as Error).message}`,
-    );
+    console.warn("[DB] Context/prompt setup failed", {
+      workflowId,
+      step: "ensureDefaults",
+      error: (e as Error).message,
+    });
   }
 }
 

@@ -87,9 +87,12 @@ export function AppSidebar() {
             <SidebarMenuButton
               render={<Link href="/" />}
               tooltip="Home"
-              className="relative z-30"
+              className={`relative z-30 px-3 py-2 transition-all duration-150 ${pathname === "/" ? "bg-[var(--surface-2)] text-[var(--studio-text-1)]" : "text-[var(--studio-text-2)] hover:bg-[var(--surface-2)] hover:text-[var(--studio-text-1)]"}`}
               isActive={pathname === "/"}
             >
+              {pathname === "/" && (
+                <span className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-5 bg-[var(--studio-accent)] rounded-r-full" />
+              )}
               <HugeiconsIcon icon={Home01Icon} />
               <span className="font-semibold">SEO Machine</span>
             </SidebarMenuButton>
@@ -102,28 +105,32 @@ export function AppSidebar() {
           <SidebarGroupLabel>Tools</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              {toolItems.map((item) => (
-                <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton
-                    render={<Link href={item.url} />}
-                    tooltip={item.title}
-                    className="relative z-30"
-                    isActive={
-                      pathname === item.url ||
-                      pathname.startsWith(item.url + "/")
-                    }
-                  >
-                    <HugeiconsIcon icon={item.icon} />
-                    <span>{item.title}</span>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
+              {toolItems.map((item) => {
+                const isActive =
+                  pathname === item.url || pathname.startsWith(`${item.url}/`);
+                return (
+                  <SidebarMenuItem key={item.title}>
+                    <SidebarMenuButton
+                      render={<Link href={item.url} />}
+                      tooltip={item.title}
+                      className={`relative z-30 px-3 py-2 transition-all duration-150 ${isActive ? "bg-[var(--surface-2)] text-[var(--studio-text-1)]" : "text-[var(--studio-text-2)] hover:bg-[var(--surface-2)] hover:text-[var(--studio-text-1)]"}`}
+                      isActive={isActive}
+                    >
+                      {isActive && (
+                        <span className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-5 bg-[var(--studio-accent)] rounded-r-full" />
+                      )}
+                      <HugeiconsIcon icon={item.icon} />
+                      <span>{item.title}</span>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                );
+              })}
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
 
-      <SidebarFooter>
+      <SidebarFooter className="border-t border-[var(--studio-border)]">
         <SidebarMenu>
           {/* User Menu */}
           <SidebarMenuItem>
@@ -142,7 +149,7 @@ export function AppSidebar() {
                     src={user?.image ?? undefined}
                     alt={user?.name ?? "User"}
                   />
-                  <AvatarFallback className="rounded-lg">
+                  <AvatarFallback className="rounded-lg bg-[var(--surface-3)] text-[var(--studio-text-2)]">
                     {userInitials}
                   </AvatarFallback>
                 </Avatar>
@@ -150,7 +157,7 @@ export function AppSidebar() {
                   <span className="truncate font-semibold">
                     {user?.name ?? "User"}
                   </span>
-                  <span className="truncate text-xs text-muted-foreground">
+                  <span className="truncate text-xs text-[var(--studio-text-3)]">
                     {user?.email ?? ""}
                   </span>
                 </div>

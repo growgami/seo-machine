@@ -67,10 +67,8 @@ export function KeywordSection({ workflowId }: KeywordSectionProps) {
     return (
       <div className="flex flex-col gap-6">
         <div>
-          <h2 className="text-xl font-semibold tracking-tight text-foreground">
-            Keyword Opportunities
-          </h2>
-          <p className="text-[14px] text-muted-foreground mt-1">
+          <h2 className="text-heading">Keyword Opportunities</h2>
+          <p className="text-caption mt-1">
             Select the best keyword target to continue.
           </p>
         </div>
@@ -90,7 +88,13 @@ export function KeywordSection({ workflowId }: KeywordSectionProps) {
   if (isEmpty) {
     return (
       <div className="flex flex-col items-center justify-center py-24 gap-4">
-        <div className="flex items-center justify-center size-12 rounded-full bg-muted border border-border">
+        <div
+          className="flex items-center justify-center size-12 rounded-full"
+          style={{
+            background: "var(--surface-2)",
+            border: "1px solid var(--studio-border)",
+          }}
+        >
           <svg
             width="20"
             height="20"
@@ -100,17 +104,20 @@ export function KeywordSection({ workflowId }: KeywordSectionProps) {
             strokeWidth="1.5"
             strokeLinecap="round"
             strokeLinejoin="round"
-            className="text-muted-foreground"
+            style={{ color: "var(--studio-text-3)" }}
           >
             <circle cx="11" cy="11" r="8" />
             <path d="m21 21-4.35-4.35" />
           </svg>
         </div>
         <div className="text-center">
-          <p className="text-[14px] font-medium text-foreground">
+          <p
+            className="text-[14px] font-medium"
+            style={{ color: "var(--studio-text-1)" }}
+          >
             No opportunities found
           </p>
-          <p className="text-[13px] text-muted-foreground mt-0.5">
+          <p className="text-caption mt-0.5">
             Keyword data unavailable for this topic.
           </p>
         </div>
@@ -121,10 +128,8 @@ export function KeywordSection({ workflowId }: KeywordSectionProps) {
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <h2 className="text-xl font-semibold tracking-tight text-foreground">
-          Keyword Opportunities
-        </h2>
-        <p className="text-[14px] text-muted-foreground mt-1">
+        <h2 className="text-heading">Keyword Opportunities</h2>
+        <p className="text-caption mt-1">
           Select the best keyword target to continue.
         </p>
       </div>
@@ -140,35 +145,43 @@ export function KeywordSection({ workflowId }: KeywordSectionProps) {
             <Card
               key={target.keyword}
               className={cn(
-                "py-0 rounded-xl transition-colors duration-150 hover:border-border/60",
+                "py-0 rounded-xl transition-colors duration-150",
                 isRecommended && "relative overflow-hidden",
               )}
+              style={{ borderColor: "var(--studio-border)" }}
             >
               {isRecommended && (
-                <div className="absolute left-0 inset-y-0 w-0.5 bg-foreground rounded-l-xl" />
+                <div
+                  className="absolute left-0 inset-y-0 w-0.5 rounded-l-xl"
+                  style={{ background: "var(--studio-accent)" }}
+                />
               )}
               <CardContent className="p-4">
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="text-[14px] font-medium text-foreground">
+                      <span
+                        className="text-[14px] font-medium"
+                        style={{ color: "var(--studio-text-1)" }}
+                      >
                         {target.keyword}
                       </span>
                       {isRecommended && (
-                        <span className="text-[11px] font-medium text-foreground bg-muted rounded px-1.5 py-0.5">
+                        <span className="studio-tag studio-tag-active text-[11px] rounded px-1.5 py-0.5">
                           Recommended
                         </span>
                       )}
                     </div>
-                    <p className="text-[13px] text-muted-foreground mt-1 leading-snug">
+                    <p
+                      className="text-[13px] mt-1 leading-snug"
+                      style={{ color: "var(--studio-text-2)" }}
+                    >
                       {target.suggestedTitle}
                     </p>
 
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-2.5">
-                      <span className="text-[12px] text-muted-foreground">
-                        <span className="bg-muted rounded px-1.5 py-0.5">
-                          Vol: {target.searchVolume}
-                        </span>
+                      <span className="studio-tag text-[12px]">
+                        Vol: {target.searchVolume}
                       </span>
                       <span
                         className={cn(
@@ -185,18 +198,21 @@ export function KeywordSection({ workflowId }: KeywordSectionProps) {
                         {target.difficulty.charAt(0).toUpperCase() +
                           target.difficulty.slice(1)}
                       </span>
-                      <span className="text-[12px] text-muted-foreground bg-muted rounded px-1.5 py-0.5">
+                      <span className="studio-tag text-[12px]">
                         {target.intent}
                       </span>
                       {target.cluster && (
-                        <span className="text-[12px] text-muted-foreground bg-muted rounded px-1.5 py-0.5">
+                        <span className="studio-tag text-[12px]">
                           {target.cluster}
                         </span>
                       )}
                     </div>
 
                     {target.relatedKeywords.length > 0 && (
-                      <p className="text-[12px] text-muted-foreground mt-2">
+                      <p
+                        className="text-[12px] mt-2"
+                        style={{ color: "var(--studio-text-3)" }}
+                      >
                         {target.relatedKeywords.join(", ")}
                       </p>
                     )}
@@ -208,7 +224,11 @@ export function KeywordSection({ workflowId }: KeywordSectionProps) {
                     variant="outline"
                     onClick={() => handleSelect(target)}
                     disabled={isApproving}
-                    className="shrink-0 rounded-lg border border-border hover:bg-accent transition-all duration-150 text-[13px]"
+                    className="shrink-0 rounded-lg transition-all duration-150 text-[13px]"
+                    style={{
+                      borderColor: "var(--studio-border)",
+                      color: "var(--studio-text-2)",
+                    }}
                   >
                     {isApproving ? "Selecting..." : "Select"}
                   </Button>

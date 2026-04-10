@@ -1,6 +1,9 @@
 import { type NextRequest, NextResponse } from "next/server";
 
-const AUTH_COOKIE = "seo_simple_auth";
+import {
+  isValidSimpleAuthToken,
+  SIMPLE_AUTH_COOKIE,
+} from "@/lib/auth/simple-auth";
 
 const PUBLIC_PATHS = new Set(["/login", "/api/health", "/api/auth"]);
 
@@ -21,13 +24,15 @@ export async function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
-  const authCookie = request.cookies.get(AUTH_COOKIE)?.value;
-  const expectedToken = process.env.SIMPLE_AUTH_TOKEN;
+  const authCookie = request.cookies.get(SIMPLE_AUTH_COOKIE)?.value;
 
-  const isValid = authCookie && expectedToken && authCookie === expectedToken;
+  const isValid = isValidSimpleAuthToken(authCookie);
 
   if (!isValid) {
-    if (!expectedToken && process.env.NODE_ENV !== "production") {
+    if (
+      !process.env.SIMPLE_AUTH_TOKEN &&
+      process.env.NODE_ENV !== "production"
+    ) {
       // Dev: allow through if token env var not configured
       return NextResponse.next();
     }

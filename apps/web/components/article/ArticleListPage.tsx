@@ -6,7 +6,6 @@ import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
-import { Card, CardTitle } from "@/components/ui/card";
 import {
   Empty,
   EmptyContent,
@@ -15,7 +14,9 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
+import { PageTransition } from "@/components/ui/page-transition";
 import { Spinner } from "@/components/ui/spinner";
+import { StaggerItem, StaggerList } from "@/components/ui/stagger-list";
 import { useAuth } from "@/lib/auth/hooks";
 import { generateSlug } from "@/lib/utils/slug";
 
@@ -90,15 +91,13 @@ export function ArticleListPage() {
       const newArticle = await createArticle(
         {
           title,
-          slug, // Clean slug without timestamp
+          slug,
           content: defaultContent,
         },
         user.id,
       );
 
       setArticles((prev) => [newArticle, ...prev]);
-
-      // Navigate to the new article
       router.push(`/article-review/${newArticle.id}-${newArticle.slug}`);
     } catch (error) {
       console.error("Failed to create article:", error);
@@ -128,28 +127,28 @@ export function ArticleListPage() {
   if (isLoading) {
     return (
       <div className="min-h-screen">
-        <div className="max-w-desktop mx-auto py-6 sm:px-6 lg:px-8">
-          <Card className="p-8">
-            <div className="flex items-center justify-center">
-              <Spinner className="w-8 h-8" />
-              <span className="ml-2 text-muted-foreground">
-                Loading articles...
-              </span>
-            </div>
-          </Card>
+        <div className="max-w-5xl mx-auto px-6 lg:px-10 py-8">
+          <div className="flex items-center justify-center py-16">
+            <Spinner className="w-8 h-8" />
+            <span className="ml-2 text-[var(--studio-text-2)]">
+              Loading articles...
+            </span>
+          </div>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen ">
-      <div className="mx-auto max-w-desktop py-6 sm:px-6 lg:px-8">
-        <div className="py-4">
-          <div className="flex items-center justify-between">
+    <PageTransition>
+      <div className="min-h-screen">
+        <div className="max-w-5xl mx-auto px-6 lg:px-10 py-8">
+          <div className="flex items-center justify-between mb-8">
             <div>
-              <CardTitle className="text-2xl">Article Review</CardTitle>
-              <p className="text-sm text-muted-foreground mt-1">
+              <h1 className="text-xl font-semibold text-[var(--studio-text-1)]">
+                Article Review
+              </h1>
+              <p className="text-sm text-[var(--studio-text-2)] mt-1">
                 Manage and edit your articles. Articles are private and only
                 visible to you.
               </p>
@@ -169,26 +168,22 @@ export function ArticleListPage() {
               )}
             </Button>
           </div>
-        </div>
 
-        {isError ? (
-          <Card className="p-8">
-            <div className="text-center space-y-3">
-              <p className="text-muted-foreground">
+          {isError ? (
+            <div className="flex flex-col items-center justify-center py-16 text-center">
+              <p className="text-sm text-[var(--studio-text-2)] mb-6">
                 Failed to load articles. Please try again.
               </p>
               <Button variant="outline" onClick={loadArticles}>
                 Retry
               </Button>
             </div>
-          </Card>
-        ) : articles.length === 0 ? (
-          <Card className="p-4">
+          ) : articles.length === 0 ? (
             <Empty>
               <EmptyHeader>
                 <EmptyMedia variant="icon">
                   <svg
-                    className="w-8 h-8"
+                    className="size-12 text-[var(--studio-text-3)]"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -201,8 +196,10 @@ export function ArticleListPage() {
                     />
                   </svg>
                 </EmptyMedia>
-                <EmptyTitle>No articles yet</EmptyTitle>
-                <EmptyDescription>
+                <EmptyTitle className="text-lg font-medium text-[var(--studio-text-1)] mb-2">
+                  No articles yet
+                </EmptyTitle>
+                <EmptyDescription className="text-sm text-[var(--studio-text-2)] mb-6 max-w-sm">
                   Create your first article to get started with the article
                   review system.
                 </EmptyDescription>
@@ -220,19 +217,20 @@ export function ArticleListPage() {
                 </Button>
               </EmptyContent>
             </Empty>
-          </Card>
-        ) : (
-          <div className="grid gap-4">
-            {articles.map((article) => (
-              <ArticleCard
-                key={article.id}
-                article={article}
-                onDelete={handleDeleteArticle}
-              />
-            ))}
-          </div>
-        )}
+          ) : (
+            <StaggerList className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {articles.map((article) => (
+                <StaggerItem key={article.id}>
+                  <ArticleCard
+                    article={article}
+                    onDelete={handleDeleteArticle}
+                  />
+                </StaggerItem>
+              ))}
+            </StaggerList>
+          )}
+        </div>
       </div>
-    </div>
+    </PageTransition>
   );
 }

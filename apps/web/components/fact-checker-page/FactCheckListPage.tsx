@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
-import { Card, CardTitle } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import {
   Empty,
   EmptyContent,
@@ -14,7 +14,9 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
+import { PageTransition } from "@/components/ui/page-transition";
 import { Spinner } from "@/components/ui/spinner";
+import { StaggerItem, StaggerList } from "@/components/ui/stagger-list";
 import { useAuth } from "@/lib/auth/hooks";
 
 import { getUserFactCheckRuns } from "../../app/(main)/fact-checker/_actions";
@@ -53,15 +55,13 @@ export function FactCheckListPage() {
   if (isLoading) {
     return (
       <div className="min-h-screen">
-        <div className="max-w-desktop mx-auto py-6 sm:px-6 lg:px-8">
-          <Card className="p-8">
-            <div className="flex items-center justify-center">
-              <Spinner className="w-8 h-8" />
-              <span className="ml-2 text-muted-foreground">
-                Loading fact checks...
-              </span>
-            </div>
-          </Card>
+        <div className="max-w-5xl mx-auto px-6 lg:px-10 py-8">
+          <div className="flex items-center justify-center py-16">
+            <Spinner className="w-8 h-8" />
+            <span className="ml-2 text-[var(--studio-text-2)]">
+              Loading fact checks...
+            </span>
+          </div>
         </div>
       </div>
     );
@@ -70,30 +70,30 @@ export function FactCheckListPage() {
   if (isError) {
     return (
       <div className="min-h-screen">
-        <div className="max-w-desktop mx-auto py-6 sm:px-6 lg:px-8">
-          <Card className="p-8">
-            <div className="flex flex-col items-center justify-center gap-4">
-              <p className="text-muted-foreground">
-                Failed to load fact checks.
-              </p>
-              <Button onClick={() => refetch()} variant="outline">
-                Retry
-              </Button>
-            </div>
-          </Card>
+        <div className="max-w-5xl mx-auto px-6 lg:px-10 py-8">
+          <div className="flex flex-col items-center justify-center py-16 text-center">
+            <p className="text-sm text-[var(--studio-text-2)] mb-6">
+              Failed to load fact checks. Please try again.
+            </p>
+            <Button onClick={() => refetch()} variant="outline">
+              Retry
+            </Button>
+          </div>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen">
-      <div className="mx-auto max-w-desktop py-6 sm:px-6 lg:px-8">
-        <div className="py-4">
-          <div className="flex items-center justify-between">
+    <PageTransition>
+      <div className="min-h-screen">
+        <div className="max-w-5xl mx-auto px-6 lg:px-10 py-8">
+          <div className="flex items-center justify-between mb-8">
             <div>
-              <CardTitle className="text-2xl">Fact Checker</CardTitle>
-              <p className="text-sm text-muted-foreground mt-1">
+              <h1 className="text-xl font-semibold text-[var(--studio-text-1)]">
+                Fact Checker
+              </h1>
+              <p className="text-sm text-[var(--studio-text-2)] mt-1">
                 Verify the accuracy of article claims with AI-powered fact
                 checking.
               </p>
@@ -104,31 +104,31 @@ export function FactCheckListPage() {
               </Button>
             )}
           </div>
-        </div>
 
-        {showInput && user && (
-          <Card className="p-6 mb-6">
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-semibold">New Fact Check</h3>
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => setShowInput(false)}
-              >
-                Cancel
-              </Button>
-            </div>
-            <FactCheckInput onSubmit={handleRunCreated} userId={user.id} />
-          </Card>
-        )}
+          {showInput && user && (
+            <Card className="p-6 mb-6">
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="text-lg font-semibold text-[var(--studio-text-1)]">
+                  New Fact Check
+                </h3>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setShowInput(false)}
+                >
+                  Cancel
+                </Button>
+              </div>
+              <FactCheckInput onSubmit={handleRunCreated} userId={user.id} />
+            </Card>
+          )}
 
-        {!runs || runs.length === 0 ? (
-          <Card className="p-4">
+          {!runs || runs.length === 0 ? (
             <Empty>
               <EmptyHeader>
                 <EmptyMedia variant="icon">
                   <svg
-                    className="w-8 h-8"
+                    className="size-12 text-[var(--studio-text-3)]"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -141,29 +141,32 @@ export function FactCheckListPage() {
                     />
                   </svg>
                 </EmptyMedia>
-                <EmptyTitle>No fact checks yet</EmptyTitle>
-                <EmptyDescription>
-                  Start your first check to verify article claims!
+                <EmptyTitle className="text-lg font-medium text-[var(--studio-text-1)] mb-2">
+                  No fact checks yet
+                </EmptyTitle>
+                <EmptyDescription className="text-sm text-[var(--studio-text-2)] mb-6 max-w-sm">
+                  Start your first check to verify article claims.
                 </EmptyDescription>
               </EmptyHeader>
               <EmptyContent>
                 <Button onClick={() => setShowInput(true)}>New Check</Button>
               </EmptyContent>
             </Empty>
-          </Card>
-        ) : (
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {runs.map((run) => (
-              <FactCheckRunCard
-                key={run.id}
-                run={run}
-                userId={user?.id ?? ""}
-                onDeleted={handleRunDeleted}
-              />
-            ))}
-          </div>
-        )}
+          ) : (
+            <StaggerList className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {runs.map((run) => (
+                <StaggerItem key={run.id}>
+                  <FactCheckRunCard
+                    run={run}
+                    userId={user?.id ?? ""}
+                    onDeleted={handleRunDeleted}
+                  />
+                </StaggerItem>
+              ))}
+            </StaggerList>
+          )}
+        </div>
       </div>
-    </div>
+    </PageTransition>
   );
 }

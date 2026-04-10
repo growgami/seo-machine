@@ -75,17 +75,21 @@ export function PublishSection({ workflowId }: PublishSectionProps) {
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <h2 className="text-xl font-semibold tracking-tight text-foreground">
-          Publish
-        </h2>
-        <p className="text-[14px] text-muted-foreground mt-1">
+        <h2 className="text-heading">Publish</h2>
+        <p className="text-caption mt-1">
           Review the final article and configure SEO before publishing.
         </p>
       </div>
 
       {publishStatus === "published" && contentfulUrl && (
-        <div className="border-l-2 border-l-emerald-500 dark:border-l-emerald-400 bg-emerald-50 dark:bg-emerald-950/20 rounded-r-md pl-4 pr-3 py-2">
-          <p className="text-[13px] text-emerald-700 dark:text-emerald-300">
+        <div
+          className="rounded-r-md pl-4 pr-3 py-2"
+          style={{
+            borderLeft: "2px solid var(--studio-success)",
+            background: "var(--studio-success-bg)",
+          }}
+        >
+          <p className="text-[13px]" style={{ color: "var(--studio-success)" }}>
             Published successfully.{" "}
             <a
               href={contentfulUrl}
@@ -100,8 +104,11 @@ export function PublishSection({ workflowId }: PublishSectionProps) {
       )}
 
       {publishStatus === "error" && (
-        <div className="border-l-2 border-l-destructive pl-4">
-          <p className="text-[13px] text-destructive">
+        <div
+          className="pl-4"
+          style={{ borderLeft: "2px solid var(--studio-error)" }}
+        >
+          <p className="text-[13px]" style={{ color: "var(--studio-error)" }}>
             Publish failed. Check the backend logs and try again.
           </p>
         </div>
@@ -109,15 +116,16 @@ export function PublishSection({ workflowId }: PublishSectionProps) {
 
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-8">
         <div className="flex flex-col gap-3">
-          <span className="text-[13px] font-medium text-foreground">
-            Final Article
-          </span>
+          <span className="text-overline">Final Article</span>
           <Card className="max-h-[720px] overflow-y-auto [scrollbar-width:thin]">
             <CardContent className="px-6 py-5">
               {content ? (
                 <Markdown variant="article">{content}</Markdown>
               ) : (
-                <p className="text-[13px] text-muted-foreground italic">
+                <p
+                  className="text-[13px] italic"
+                  style={{ color: "var(--studio-text-3)" }}
+                >
                   No content to preview.
                 </p>
               )}
@@ -133,7 +141,8 @@ export function PublishSection({ workflowId }: PublishSectionProps) {
             <div className="flex flex-col gap-2 py-4 first:pt-0 last:pb-0">
               <Label
                 htmlFor="seo-title"
-                className="text-[13px] font-medium text-foreground"
+                className="text-[13px] font-medium"
+                style={{ color: "var(--studio-text-1)" }}
               >
                 Title
               </Label>
@@ -146,7 +155,13 @@ export function PublishSection({ workflowId }: PublishSectionProps) {
                 className="rounded-lg"
               />
               <p
-                className={`text-[12px] ${seoMetadata.title.length > 60 ? "text-amber-600 dark:text-amber-400" : "text-muted-foreground"}`}
+                className="text-[12px]"
+                style={{
+                  color:
+                    seoMetadata.title.length > 60
+                      ? "var(--studio-warning)"
+                      : "var(--studio-text-3)",
+                }}
               >
                 {seoMetadata.title.length} chars
                 {seoMetadata.title.length > 60 &&
@@ -157,7 +172,8 @@ export function PublishSection({ workflowId }: PublishSectionProps) {
             <div className="flex flex-col gap-2 py-4 first:pt-0 last:pb-0">
               <Label
                 htmlFor="seo-meta"
-                className="text-[13px] font-medium text-foreground"
+                className="text-[13px] font-medium"
+                style={{ color: "var(--studio-text-1)" }}
               >
                 Meta Description
               </Label>
@@ -172,7 +188,13 @@ export function PublishSection({ workflowId }: PublishSectionProps) {
                 placeholder="Meta description (150-160 chars)"
               />
               <p
-                className={`text-[12px] ${seoMetadata.metaDescription.length > 160 ? "text-amber-600 dark:text-amber-400" : "text-muted-foreground"}`}
+                className="text-[12px]"
+                style={{
+                  color:
+                    seoMetadata.metaDescription.length > 160
+                      ? "var(--studio-warning)"
+                      : "var(--studio-text-3)",
+                }}
               >
                 {seoMetadata.metaDescription.length} chars
                 {seoMetadata.metaDescription.length > 160 &&
@@ -183,7 +205,8 @@ export function PublishSection({ workflowId }: PublishSectionProps) {
             <div className="flex flex-col gap-2 py-4 first:pt-0 last:pb-0">
               <Label
                 htmlFor="seo-slug"
-                className="text-[13px] font-medium text-foreground"
+                className="text-[13px] font-medium"
+                style={{ color: "var(--studio-text-1)" }}
               >
                 Slug
               </Label>
@@ -200,7 +223,8 @@ export function PublishSection({ workflowId }: PublishSectionProps) {
             <div className="flex flex-col gap-2 py-4 first:pt-0 last:pb-0">
               <Label
                 htmlFor="seo-topic"
-                className="text-[13px] font-medium text-foreground"
+                className="text-[13px] font-medium"
+                style={{ color: "var(--studio-text-1)" }}
               >
                 Topic ID
               </Label>
@@ -217,10 +241,14 @@ export function PublishSection({ workflowId }: PublishSectionProps) {
             <div className="flex flex-col gap-2 py-4 first:pt-0 last:pb-0">
               <Label
                 htmlFor="seo-takeaways"
-                className="text-[13px] font-medium text-foreground"
+                className="text-[13px] font-medium"
+                style={{ color: "var(--studio-text-1)" }}
               >
                 Key Takeaways{" "}
-                <span className="text-muted-foreground font-normal text-[12px]">
+                <span
+                  className="font-normal text-[12px]"
+                  style={{ color: "var(--studio-text-3)" }}
+                >
                   (one per line)
                 </span>
               </Label>
@@ -238,7 +266,8 @@ export function PublishSection({ workflowId }: PublishSectionProps) {
               <div className="flex flex-col gap-2">
                 <Label
                   htmlFor="cta-text"
-                  className="text-[13px] font-medium text-foreground"
+                  className="text-[13px] font-medium"
+                  style={{ color: "var(--studio-text-1)" }}
                 >
                   CTA Text
                 </Label>
@@ -254,7 +283,8 @@ export function PublishSection({ workflowId }: PublishSectionProps) {
               <div className="flex flex-col gap-2">
                 <Label
                   htmlFor="cta-url"
-                  className="text-[13px] font-medium text-foreground"
+                  className="text-[13px] font-medium"
+                  style={{ color: "var(--studio-text-1)" }}
                 >
                   CTA URL
                 </Label>
@@ -269,22 +299,35 @@ export function PublishSection({ workflowId }: PublishSectionProps) {
               </div>
             </div>
 
-            <div className="mt-4 p-4 rounded-lg border bg-card">
-              <p className="text-xs text-muted-foreground mb-2">
-                Search Preview
-              </p>
+            <div
+              className="mt-4 p-4 rounded-lg"
+              style={{
+                border: "1px solid var(--studio-border)",
+                background: "var(--surface-1)",
+              }}
+            >
+              <p className="text-overline mb-2">Search Preview</p>
               <div className="space-y-0.5">
-                <p className="text-blue-600 dark:text-blue-400 text-sm font-medium truncate">
+                <p
+                  className="text-sm font-medium truncate"
+                  style={{ color: "var(--studio-accent)" }}
+                >
                   {seoMetadata.title
                     ? seoMetadata.title.length > 60
                       ? `${seoMetadata.title.slice(0, 60)}…`
                       : seoMetadata.title
                     : "Page Title"}
                 </p>
-                <p className="text-emerald-700 dark:text-emerald-500 text-xs truncate">
+                <p
+                  className="text-xs truncate"
+                  style={{ color: "var(--studio-success)" }}
+                >
                   example.com/learn/{seoMetadata.slug || "page-slug"}
                 </p>
-                <p className="text-muted-foreground text-xs line-clamp-2">
+                <p
+                  className="text-xs line-clamp-2"
+                  style={{ color: "var(--studio-text-2)" }}
+                >
                   {seoMetadata.metaDescription
                     ? seoMetadata.metaDescription.length > 160
                       ? seoMetadata.metaDescription.slice(0, 160) + "…"

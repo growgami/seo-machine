@@ -98,31 +98,39 @@ export function EditorSection({ workflowId }: EditorSectionProps) {
     <div className="flex flex-col gap-6">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-xl font-semibold tracking-tight text-foreground">
-            Edit Article
-          </h2>
-          <p className="text-[14px] text-muted-foreground mt-1">
-            Edit markdown, preview live.
-          </p>
+          <h2 className="text-heading">Edit Article</h2>
+          <p className="text-caption mt-1">Edit markdown, preview live.</p>
           {content && (
-            <span className="text-[12px] text-muted-foreground font-mono tabular-nums">
+            <span
+              className="studio-mono text-[12px] tabular-nums"
+              style={{ color: "var(--studio-text-3)" }}
+            >
               {wordCount.toLocaleString()} words · {readingTime} min read
             </span>
           )}
         </div>
         <div className="flex items-center gap-4">
           {isSaving && (
-            <span className="text-[13px] text-muted-foreground italic">
+            <span
+              className="text-[13px] italic"
+              style={{ color: "var(--studio-text-3)" }}
+            >
               Saving…
             </span>
           )}
           {!isSaving && hasUnsavedChanges && (
-            <span className="text-[13px] text-amber-600 dark:text-amber-400">
+            <span
+              className="text-[13px]"
+              style={{ color: "var(--studio-warning)" }}
+            >
               Unsaved
             </span>
           )}
           {!isSaving && !hasUnsavedChanges && hasSavedOnce && (
-            <span className="text-[13px] text-emerald-600 dark:text-emerald-500 flex items-center gap-1">
+            <span
+              className="text-[13px] flex items-center gap-1"
+              style={{ color: "var(--studio-success)" }}
+            >
               <Check size={14} />
               Saved
             </span>
@@ -135,8 +143,8 @@ export function EditorSection({ workflowId }: EditorSectionProps) {
                 className={cn(
                   "text-[13px] underline-offset-4 transition-colors duration-150",
                   hasUnsavedChanges
-                    ? "text-muted-foreground hover:text-foreground hover:underline"
-                    : "text-muted-foreground/40 cursor-not-allowed",
+                    ? "hover:underline"
+                    : "cursor-not-allowed opacity-30",
                 )}
               >
                 Revert
@@ -167,7 +175,8 @@ export function EditorSection({ workflowId }: EditorSectionProps) {
       <div className="flex flex-col gap-1.5">
         <Label
           htmlFor="article-title"
-          className="text-[13px] font-medium text-foreground"
+          className="text-[13px] font-medium"
+          style={{ color: "var(--studio-text-1)" }}
         >
           Title
         </Label>
@@ -180,15 +189,21 @@ export function EditorSection({ workflowId }: EditorSectionProps) {
         />
       </div>
 
-      <div className="w-full h-px bg-border" />
+      <div
+        className="w-full h-px"
+        style={{ background: "var(--studio-border)" }}
+      />
 
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 min-h-[640px]">
         <div className="flex flex-col gap-2">
-          <span className="text-[13px] font-medium text-foreground">
-            Markdown
-          </span>
+          <span className="text-overline">Markdown</span>
           <textarea
-            className="flex-1 w-full h-full min-h-[600px] resize-none bg-muted/30 border border-border rounded-xl font-mono text-[13px] leading-relaxed px-4 py-3 placeholder:text-muted-foreground/40 focus:border-border focus:outline-none transition-colors duration-150 [scrollbar-width:thin]"
+            className="flex-1 w-full h-full min-h-[600px] resize-none rounded-xl text-[13px] leading-relaxed px-4 py-3 focus:outline-none transition-colors duration-150 [scrollbar-width:thin] studio-mono"
+            style={{
+              background: "var(--surface-2)",
+              border: "1px solid var(--studio-border)",
+              color: "var(--studio-text-1)",
+            }}
             value={content}
             onChange={(e) => handleContentChange(e.target.value)}
             placeholder="Start writing in markdown…"
@@ -197,16 +212,17 @@ export function EditorSection({ workflowId }: EditorSectionProps) {
         </div>
 
         <div className="flex flex-col gap-2">
-          <span className="text-[13px] font-medium text-foreground">
-            Preview
-          </span>
+          <span className="text-overline">Preview</span>
           <div className="flex-1 min-h-[600px] overflow-y-auto [scrollbar-width:thin]">
             <Card className="h-full rounded-xl">
               <CardContent className="px-5 py-4">
                 {content ? (
                   <Markdown variant="article">{content}</Markdown>
                 ) : (
-                  <p className="text-[13px] text-muted-foreground italic">
+                  <p
+                    className="text-[13px] italic"
+                    style={{ color: "var(--studio-text-3)" }}
+                  >
                     Nothing to preview yet.
                   </p>
                 )}

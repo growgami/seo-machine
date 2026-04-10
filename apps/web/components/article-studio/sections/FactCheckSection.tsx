@@ -102,13 +102,14 @@ export function FactCheckSection({ workflowId }: FactCheckSectionProps) {
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <h2 className="text-xl font-semibold tracking-tight text-foreground">
-          Fact Check
-        </h2>
-        <p className="text-[14px] text-muted-foreground mt-1">
+        <h2 className="text-heading">Fact Check</h2>
+        <p className="text-caption mt-1">
           Review each claim before publishing.
           {pendingCount > 0 && (
-            <span className="text-[13px] text-muted-foreground ml-2">
+            <span
+              className="text-[13px] ml-2"
+              style={{ color: "var(--studio-text-3)" }}
+            >
               {pendingCount} pending
             </span>
           )}
@@ -143,15 +144,24 @@ export function FactCheckSection({ workflowId }: FactCheckSectionProps) {
               key={claim.id}
               className={cn(
                 "py-4 transition-all duration-150",
-                i < claims.length - 1 && "border-b border-border",
                 resolutionStyle,
               )}
+              style={
+                i < claims.length - 1
+                  ? { borderBottom: "1px solid var(--studio-border)" }
+                  : undefined
+              }
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="flex-1 min-w-0">
                   {isEditing ? (
                     <textarea
-                      className="w-full text-[13px] rounded-lg border border-border bg-muted/30 px-3 py-2 resize-none focus:outline-none text-foreground"
+                      className="w-full text-[13px] rounded-lg px-3 py-2 resize-none focus:outline-none"
+                      style={{
+                        border: "1px solid var(--studio-border)",
+                        background: "var(--surface-2)",
+                        color: "var(--studio-text-1)",
+                      }}
                       rows={3}
                       value={editText}
                       onChange={(e) => setEditText(e.target.value)}
@@ -159,20 +169,31 @@ export function FactCheckSection({ workflowId }: FactCheckSectionProps) {
                   ) : (
                     <p
                       className={cn(
-                        "text-[14px] leading-relaxed text-foreground",
-                        claim.resolution === "removed" &&
-                          "line-through text-muted-foreground",
+                        "text-[14px] leading-relaxed",
+                        claim.resolution === "removed" && "line-through",
                       )}
+                      style={{
+                        color:
+                          claim.resolution === "removed"
+                            ? "var(--studio-text-3)"
+                            : "var(--studio-text-1)",
+                      }}
                     >
                       {claim.editedText ?? claim.claim}
                     </p>
                   )}
 
                   {!isEditing && (
-                    <p className="mt-1.5 text-[12px] text-muted-foreground">
+                    <p
+                      className="mt-1.5 text-[12px]"
+                      style={{ color: "var(--studio-text-2)" }}
+                    >
                       {confidencePct}% confidence
                       {claim.source && (
-                        <span className="font-mono ml-2 text-muted-foreground/60 truncate max-w-sm inline-block align-bottom">
+                        <span
+                          className="studio-mono ml-2 truncate max-w-sm inline-block align-bottom"
+                          style={{ color: "var(--studio-text-3)" }}
+                        >
                           {claim.source}
                         </span>
                       )}
@@ -204,7 +225,8 @@ export function FactCheckSection({ workflowId }: FactCheckSectionProps) {
                       variant="ghost"
                       size="xs"
                       onClick={() => handleSaveEdit(claim.id)}
-                      className="min-h-8 text-[12px] font-medium text-muted-foreground hover:text-emerald-600 dark:hover:text-emerald-400 px-0"
+                      className="min-h-8 text-[12px] font-medium px-0"
+                      style={{ color: "var(--studio-text-2)" }}
                     >
                       Save
                     </Button>

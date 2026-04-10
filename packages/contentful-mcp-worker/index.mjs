@@ -136,8 +136,9 @@ async function main() {
 
 main()
   .then(() => {
-    // Ensure process exits even if MCP child process keeps the event loop alive
-    setTimeout(() => process.exit(0), 1000).unref();
+    // Ensure process exits even if MCP child process keeps the event loop alive.
+    // Do NOT .unref() — we need the timer to fire even if no other work is pending.
+    setTimeout(() => process.exit(0), 1000);
   })
   .catch((error) => {
     print({
@@ -146,5 +147,5 @@ main()
       code: error?.code ?? "UNHANDLED_ERROR",
     });
     process.exitCode = 1;
-    setTimeout(() => process.exit(1), 1000).unref();
+    setTimeout(() => process.exit(1), 1000);
   });
