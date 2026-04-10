@@ -530,6 +530,12 @@
   }
 }
 
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
 .studio-content-grid {
   display: grid;
   grid-template-columns: 192px 1fr;
