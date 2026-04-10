@@ -1,3 +1,5 @@
+"use client";
+
 import {
   File02Icon,
   FileAddIcon,
@@ -8,6 +10,9 @@ import {
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import Link from "next/link";
+
+import { PageTransition } from "@/components/ui/page-transition";
+import { StaggerItem, StaggerList } from "@/components/ui/stagger-list";
 
 const tools = [
   {
@@ -54,57 +59,61 @@ const tools = [
 
 export default function HomePage() {
   return (
-    <div className="px-6 lg:px-10 py-8">
-      <div className="max-w-5xl mx-auto">
-        {/* Welcome header */}
-        <div className="mb-10">
-          <div className="flex items-center gap-2.5 mb-3">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--studio-accent-bg)]">
-              <HugeiconsIcon
-                icon={SparklesIcon}
-                className="h-4 w-4 text-[var(--studio-accent)]"
-              />
-            </div>
-            <span className="text-overline">Content Studio</span>
-          </div>
-          <h1 className="text-title text-[var(--studio-text-1)] mb-2">
-            SEO Machine
-          </h1>
-          <p className="text-body text-[var(--studio-text-2)] max-w-md">
-            AI-powered workflows for research, writing, fact-checking, and
-            publishing.
-          </p>
-        </div>
-
-        {/* Tool cards grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {tools.map((tool) => (
-            <Link key={tool.href} href={tool.href} className="group block">
-              <div className="hover-card flex flex-col gap-4 rounded-xl border border-[var(--studio-border)] bg-[var(--surface-1)] p-5 h-full cursor-pointer">
-                {/* Icon */}
-                <div
-                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${tool.iconBg}`}
-                >
-                  <HugeiconsIcon
-                    icon={tool.icon}
-                    className={`h-5 w-5 ${tool.iconColor}`}
-                  />
-                </div>
-
-                {/* Text */}
-                <div className="flex-1">
-                  <h2 className="font-medium text-[var(--studio-text-1)] text-sm mb-1.5">
-                    {tool.title}
-                  </h2>
-                  <p className="text-body-sm text-[var(--studio-text-2)] leading-relaxed">
-                    {tool.description}
-                  </p>
-                </div>
+    <PageTransition>
+      <div className="px-6 lg:px-10 py-8">
+        <div className="max-w-5xl mx-auto">
+          {/* Welcome header */}
+          <div className="mb-10">
+            <div className="flex items-center gap-2.5 mb-3">
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--studio-accent-bg)]">
+                <HugeiconsIcon
+                  icon={SparklesIcon}
+                  className="h-4 w-4 text-[var(--studio-accent)]"
+                />
               </div>
-            </Link>
-          ))}
+              <span className="text-overline">Content Studio</span>
+            </div>
+            <h1 className="text-title text-[var(--studio-text-1)] mb-2">
+              SEO Machine
+            </h1>
+            <p className="text-body text-[var(--studio-text-2)] max-w-md">
+              AI-powered workflows for research, writing, fact-checking, and
+              publishing.
+            </p>
+          </div>
+
+          {/* Tool cards grid */}
+          <StaggerList className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {tools.map((tool) => (
+              <StaggerItem key={tool.href}>
+                <Link href={tool.href} className="group block">
+                  <div className="hover-card flex flex-col gap-4 rounded-xl border border-[var(--studio-border)] bg-[var(--surface-1)] p-5 h-full cursor-pointer">
+                    {/* Icon */}
+                    <div
+                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${tool.iconBg}`}
+                    >
+                      <HugeiconsIcon
+                        icon={tool.icon}
+                        className={`h-5 w-5 ${tool.iconColor}`}
+                      />
+                    </div>
+
+                    {/* Text */}
+                    <div className="flex-1">
+                      <h2 className="font-medium text-[var(--studio-text-1)] text-sm mb-1.5">
+                        {tool.title}
+                      </h2>
+                      <p className="text-body-sm text-[var(--studio-text-2)] leading-relaxed">
+                        {tool.description}
+                      </p>
+                    </div>
+                  </div>
+                </Link>
+              </StaggerItem>
+            ))}
+          </StaggerList>
         </div>
       </div>
-    </div>
+    </PageTransition>
   );
 }
