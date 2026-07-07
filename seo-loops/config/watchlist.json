@@ -1,0 +1,16 @@
+{
+  "_comment": "STARTER PLACEHOLDER WATCHLIST — curate this before relying on it. These are plausible crypto/web3/fintech-growth X accounts to mine for proven content angles. Add/remove handles freely; the miner reads `handles` and ignores everything prefixed with `_`. EXM7777 (@Machina) is the source of the loop idea and is kept as a seed.",
+  "_editable": true,
+  "_niche": "crypto / web3 / fintech growth + AI-agency ops (Growgami's lane)",
+  "maxTweetsPerHandle": 20,
+  "topAngles": 8,
+  "handles": [
+    "EXM7777",
+    "growgami",
+    "cdixon",
+    "balajis",
+    "APompliano",
+    "ljin18",
+    "levelsio"
+  ]
+}

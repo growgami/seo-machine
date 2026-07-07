@@ -1,0 +1,5 @@
+# State files are runtime output — keep the directory + docs, ignore the logs.
+*
+!.gitkeep
+!.gitignore
+!README.md
